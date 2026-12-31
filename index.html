@@ -213,7 +213,7 @@
   }
 
   /* Dedicated pixel-framed keepsake box for the 2027 reveal message */
-  #love-popup {
+  #greet-box {
     position: fixed;
     left: 50%;
     top: 52%;
@@ -238,7 +238,7 @@
     transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  #love-popup .love-line {
+  #greet-box .greet-line {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.35;
@@ -246,13 +246,13 @@
     color: var(--ivory);
   }
 
-  #love-popup .love-rule {
+  #greet-box .greet-rule {
     width: 36px;
     height: 1px;
     background: rgba(255, 190, 98, 0.48);
   }
 
-  #love-popup .love-accent {
+  #greet-box .greet-accent {
     font-size: 17px;
     font-weight: 700;
     line-height: 1.25;
@@ -260,65 +260,9 @@
     color: var(--amber);
   }
 
-  #love-popup.visible {
+  #greet-box.visible {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
-  }
-
-  /* Bouncing pixel arrow pointing right at the Wish envelope button after 10s */
-  #env-arrow {
-    position: fixed;
-    left: 0;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    transform: translate(-50%, -100%);
-    pointer-events: none;
-    opacity: 0;
-    z-index: 24;
-    transition: opacity 360ms ease;
-    animation: envBob 0.95s ease-in-out infinite;
-  }
-
-  #env-arrow.visible {
-    opacity: 1;
-  }
-
-  #env-arrow .arrow-tag {
-    padding: 3px 7px;
-    background: rgba(11, 15, 38, 0.92);
-    border: 1px solid var(--amber);
-    color: var(--amber);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(3, 5, 18, 0.65);
-  }
-
-  #env-arrow svg {
-    width: 22px;
-    height: 22px;
-    filter: drop-shadow(0 2px 6px rgba(3, 5, 18, 0.9));
-    shape-rendering: crispEdges;
-  }
-
-  @keyframes envBob {
-    0%, 100% { margin-top: 0; }
-    50% { margin-top: -9px; }
-  }
-
-  #btn-card.nudge {
-    border-color: var(--amber);
-    background: rgba(255, 190, 98, 0.22);
-    animation: envPulse 1.4s ease-in-out infinite;
-  }
-
-  @keyframes envPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 190, 98, 0.45); }
-    50% { box-shadow: 0 0 0 6px rgba(255, 190, 98, 0); }
   }
 
   /* Subtle toast for link copy / snapshot */
@@ -600,7 +544,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #hud, #toast, #sky-hint, #love-popup, #env-arrow, .overlay-wrap, .card, .btn {
+    #hud, #toast, #sky-hint, #greet-box, .overlay-wrap, .card, .btn {
       transition-duration: 0.01ms !important;
       animation: none !important;
     }
@@ -614,25 +558,14 @@
 
 <div id="sky-hint" aria-hidden="true">Click or tap the sky to launch fireworks</div>
 
-<div id="love-popup" role="status" aria-live="polite">
+<div id="greet-box" role="status" aria-live="polite">
   <span class="corner tl" aria-hidden="true"></span>
   <span class="corner tr" aria-hidden="true"></span>
   <span class="corner bl" aria-hidden="true"></span>
   <span class="corner br" aria-hidden="true"></span>
-  <span class="love-line">Thanks for being my friend.</span>
-  <span class="love-rule" aria-hidden="true"></span>
-  <span class="love-accent">Love you.</span>
-</div>
-
-<div id="env-arrow" aria-hidden="true">
-  <span class="arrow-tag">Open this</span>
-  <svg viewBox="0 0 16 16" fill="none">
-    <rect x="6" y="1" width="4" height="7" fill="#ffbe62"/>
-    <rect x="2" y="7" width="12" height="2" fill="#fff3d6"/>
-    <rect x="3" y="9" width="10" height="2" fill="#ffbe62"/>
-    <rect x="5" y="11" width="6" height="2" fill="#ffbe62"/>
-    <rect x="7" y="13" width="2" height="2" fill="#fff3d6"/>
-  </svg>
+  <span class="greet-line">Thanks for being my friend.</span>
+  <span class="greet-rule" aria-hidden="true"></span>
+  <span class="greet-accent">Love you.</span>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -663,18 +596,6 @@
       <rect x="7" y="12" width="2" height="2" fill="#fff3d6"/>
     </svg>
     <span class="btn-label-opt">Lantern</span>
-  </button>
-
-  <button id="btn-card" class="btn" type="button" title="Open the New Year wish card (C)">
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1" y="3" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      <rect x="2" y="4" width="2" height="2" fill="#ffbe62"/>
-      <rect x="4" y="6" width="2" height="2" fill="#ffbe62"/>
-      <rect x="6" y="8" width="4" height="1" fill="#ffbe62"/>
-      <rect x="10" y="6" width="2" height="2" fill="#ffbe62"/>
-      <rect x="12" y="4" width="2" height="2" fill="#ffbe62"/>
-    </svg>
-    <span>Wish</span>
   </button>
 
   <div class="divider" aria-hidden="true"></div>
@@ -730,46 +651,6 @@
   <span>Show Controls</span>
 </button>
 
-<!-- Wish Card Modal -->
-<div id="wish-overlay" class="overlay-wrap" role="dialog" aria-modal="true" aria-labelledby="wish-title" aria-hidden="true">
-  <div class="card">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
-    <button id="wish-close" class="btn btn-icon card-close" type="button" aria-label="Close wish card">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
-        <rect x="6" y="6" width="4" height="4" fill="currentColor"/>
-        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
-        <rect x="4" y="10" width="2" height="2" fill="currentColor"/>
-        <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
-      </svg>
-    </button>
-
-    <div class="card-kicker-rule" aria-hidden="true">
-      <span class="rule-line"></span>
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
-        <rect x="7" y="1" width="2" height="14" fill="#ffbe62"/>
-        <rect x="1" y="7" width="14" height="2" fill="#ffbe62"/>
-        <rect x="5" y="5" width="6" height="6" fill="#fff3d6"/>
-      </svg>
-      <span class="rule-line"></span>
-    </div>
-
-    <h2 id="wish-title" class="card-title">Happy New Year 2027</h2>
-    <p id="wish-to" class="card-to"></p>
-    <p id="wish-body" class="card-body"></p>
-    <p id="wish-from" class="card-sign"></p>
-
-    <div class="card-actions">
-      <button id="wish-finale-btn" class="btn btn-primary" type="button">Launch Midnight Show</button>
-      <button id="wish-save-btn" class="btn" type="button">Save Postcard PNG</button>
-      <button id="wish-customize-btn" class="btn" type="button">Personalize</button>
-    </div>
-  </div>
-</div>
-
 <!-- Personalize & Share Modal -->
 <div id="share-overlay" class="overlay-wrap" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-hidden="true">
   <div class="card">
@@ -787,20 +668,16 @@
       </svg>
     </button>
 
-    <h2 id="share-title" class="card-title" style="margin-bottom:6px">Personalize &amp; Share</h2>
-    <p class="share-note">Leave fields blank to send one common greeting to everyone, or fill them in to create a custom link (saved in the URL hash/query — nothing leaves your browser).</p>
+    <h2 id="share-title" class="card-title" style="margin-bottom:6px">Share &amp; Save</h2>
+    <p class="share-note">Optionally add a name for the sky banner or save a PNG postcard snapshot.</p>
 
     <div class="field">
       <label for="inp-to">To (optional)</label>
-      <input id="inp-to" type="text" maxlength="42" placeholder="Everyone, or a friend's name">
+      <input id="inp-to" type="text" maxlength="42" placeholder="A friend's name">
     </div>
     <div class="field">
       <label for="inp-from">From (optional)</label>
       <input id="inp-from" type="text" maxlength="42" placeholder="Your name">
-    </div>
-    <div class="field">
-      <label for="inp-msg">Wish note (optional)</label>
-      <textarea id="inp-msg" maxlength="460" placeholder="Write a heartfelt note for your friend..."></textarea>
     </div>
 
     <div class="card-actions">
@@ -821,13 +698,7 @@
      0. UTILITIES, PALETTE & URL PERSONALIZATION
   ========================================================================= */
   const TARGET_YEAR = 2027;
-  const DEFAULT_TO = 'legend';
-  const DEFAULT_MSG =
-    'Ek aur saal nikal gaya aur hum dono abhi tak survive kar gaye — honestly, bada achievement hai.\n\n' +
-    '2026 mein jitni bhi overthinking, aadhe-adhure plans, aur "kal se gym / kal se padhai" wali baatein hui hain na, un sab ka asli maza tumhare saath hi tha. ' +
-    'Thank you mujhe jhelne ke liye, seriously patience level 100.\n\n' +
-    'Ab 2027 aa gaya hai — toh dua hai ki bank balance bada ho, sleep schedule theek ho (chances kam hain par try karte hain), aur naye saal mein bhi humari dosti itni hi solid rahe.\n\n' +
-    'Happy New Year, mere favorite headache. Love you yaar!';
+  const DEFAULT_TO = '';
   const DEFAULT_FROM = '';
 
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -841,13 +712,10 @@
     const params = new URLSearchParams(window.location.search);
     const to = sanitizeParam(params.get('to'), 42);
     const from = sanitizeParam(params.get('from'), 42);
-    const msg = sanitizeParam(params.get('msg'), 460);
     return {
       to: to || DEFAULT_TO,
       toIsCustom: Boolean(to),
-      from: from || DEFAULT_FROM,
-      msg: msg || DEFAULT_MSG,
-      msgIsCustom: Boolean(msg)
+      from: from || DEFAULT_FROM
     };
   }
 
@@ -2544,7 +2412,7 @@
         setTimeout(() => Sound.playAuldLangSyne(), 650);
         screenFlash = { r: 255, g: 242, b: 208, a: reducedMotion ? 0.22 : 0.62 };
         if (!reducedMotion) shake.power = 2.2;
-        showLovePopup();
+        showGreetBox();
         // Immediate massive zero-second explosion volley!
         launchFinaleWave(0);
         launchRocket(VW * 0.22, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.25, flightTime: 0.42 });
@@ -3601,46 +3469,19 @@
   });
 
   /* =========================================================================
-     11. UI CONTROLS, WISH CARD, SHARE LINK & POSTCARD EXPORT
+     11. UI CONTROLS, SHARE LINK & POSTCARD EXPORT
   ========================================================================= */
   const hud = document.getElementById('hud');
   const showUiBtn = document.getElementById('show-ui-btn');
-  const btnCard = document.getElementById('btn-card');
-  const lovePopup = document.getElementById('love-popup');
-  const envArrow = document.getElementById('env-arrow');
+  const greetBox = document.getElementById('greet-box');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
-  let lovePopupTimer = null;
-  let envelopeOpened = false;
-  let arrowShown = false;
+  let greetBoxTimer = null;
 
-  function showLovePopup() {
-    lovePopup.classList.add('visible');
-    clearTimeout(lovePopupTimer);
-    lovePopupTimer = setTimeout(() => lovePopup.classList.remove('visible'), 6800);
-  }
-
-  function positionEnvArrow() {
-    if (!arrowShown || envelopeOpened || hud.classList.contains('hidden')) return;
-    const rect = btnCard.getBoundingClientRect();
-    envArrow.style.left = Math.round(rect.left + rect.width / 2) + 'px';
-    envArrow.style.top = Math.round(rect.top - 10) + 'px';
-  }
-
-  function showEnvArrow() {
-    if (envelopeOpened || wishOverlay.classList.contains('open')) return;
-    arrowShown = true;
-    setUiHidden(false);
-    btnCard.classList.add('nudge');
-    envArrow.classList.add('visible');
-    positionEnvArrow();
-  }
-
-  function dismissEnvArrow() {
-    envelopeOpened = true;
-    arrowShown = false;
-    btnCard.classList.remove('nudge');
-    envArrow.classList.remove('visible');
+  function showGreetBox() {
+    greetBox.classList.add('visible');
+    clearTimeout(greetBoxTimer);
+    greetBoxTimer = setTimeout(() => greetBox.classList.remove('visible'), 8000);
   }
 
   function showToast(msg) {
@@ -3653,13 +3494,7 @@
   function setUiHidden(hidden) {
     hud.classList.toggle('hidden', hidden);
     showUiBtn.classList.toggle('visible', hidden);
-    if (hidden) {
-      hideSkyHint();
-      envArrow.classList.remove('visible');
-    } else if (arrowShown && !envelopeOpened) {
-      envArrow.classList.add('visible');
-      positionEnvArrow();
-    }
+    if (hidden) hideSkyHint();
   }
 
   // Sound toggle
@@ -3700,18 +3535,11 @@
   document.getElementById('btn-hide').addEventListener('click', () => setUiHidden(true));
   showUiBtn.addEventListener('click', () => setUiHidden(false));
 
-  // Wish Card Modal (strictly safe textContent — never innerHTML!)
-  const wishOverlay = document.getElementById('wish-overlay');
-  const wishTo = document.getElementById('wish-to');
-  const wishBody = document.getElementById('wish-body');
-  const wishFrom = document.getElementById('wish-from');
-
-  function syncWishCardText() {
-    wishTo.textContent = greeting.toIsCustom ? 'To ' + greeting.to + ',' : 'Oye legend,';
-    wishBody.textContent = greeting.msg;
-    wishFrom.textContent = greeting.from ? '— ' + greeting.from : '— Team Survive ' + TARGET_YEAR;
-  }
-  syncWishCardText();
+  // Share / Personalize Modal
+  const shareOverlay = document.getElementById('share-overlay');
+  const inpTo = document.getElementById('inp-to');
+  const inpFrom = document.getElementById('inp-from');
+  const urlPreview = document.getElementById('share-url-preview');
 
   function openOverlay(el) {
     closeOverlays();
@@ -3721,34 +3549,9 @@
     if (closeBtn) closeBtn.focus();
   }
   function closeOverlays() {
-    [wishOverlay, shareOverlay].forEach((el) => {
-      el.classList.remove('open');
-      el.setAttribute('aria-hidden', 'true');
-    });
+    shareOverlay.classList.remove('open');
+    shareOverlay.setAttribute('aria-hidden', 'true');
   }
-
-  btnCard.addEventListener('click', () => {
-    dismissEnvArrow();
-    lovePopup.classList.remove('visible');
-    syncWishCardText();
-    openOverlay(wishOverlay);
-  });
-  document.getElementById('wish-close').addEventListener('click', closeOverlays);
-  wishOverlay.addEventListener('click', (e) => { if (e.target === wishOverlay) closeOverlays(); });
-  document.getElementById('wish-finale-btn').addEventListener('click', () => {
-    closeOverlays();
-    startMidnightFinale();
-  });
-  document.getElementById('wish-customize-btn').addEventListener('click', () => {
-    openShareModal();
-  });
-
-  // Share / Personalize Modal
-  const shareOverlay = document.getElementById('share-overlay');
-  const inpTo = document.getElementById('inp-to');
-  const inpFrom = document.getElementById('inp-from');
-  const inpMsg = document.getElementById('inp-msg');
-  const urlPreview = document.getElementById('share-url-preview');
 
   function buildShareUrl() {
     const base = window.location.origin === 'null'
@@ -3757,10 +3560,8 @@
     const p = new URLSearchParams();
     const to = sanitizeParam(inpTo.value, 42);
     const from = sanitizeParam(inpFrom.value, 42);
-    const msg = sanitizeParam(inpMsg.value, 460);
     if (to) p.set('to', to);
     if (from) p.set('from', from);
-    if (msg) p.set('msg', msg);
     const q = p.toString();
     return q ? base + '?' + q : base;
   }
@@ -3772,12 +3573,11 @@
   function openShareModal() {
     inpTo.value = greeting.toIsCustom ? greeting.to : '';
     inpFrom.value = greeting.from;
-    inpMsg.value = greeting.msgIsCustom ? greeting.msg : '';
     updateSharePreview();
     openOverlay(shareOverlay);
   }
 
-  [inpTo, inpFrom, inpMsg].forEach((el) => el.addEventListener('input', updateSharePreview));
+  [inpTo, inpFrom].forEach((el) => el.addEventListener('input', updateSharePreview));
   document.getElementById('btn-share').addEventListener('click', openShareModal);
   document.getElementById('share-close').addEventListener('click', closeOverlays);
   shareOverlay.addEventListener('click', (e) => { if (e.target === shareOverlay) closeOverlays(); });
@@ -3785,15 +3585,11 @@
   document.getElementById('share-apply-btn').addEventListener('click', () => {
     const to = sanitizeParam(inpTo.value, 42);
     const from = sanitizeParam(inpFrom.value, 42);
-    const msg = sanitizeParam(inpMsg.value, 460);
     greeting = {
       to: to || DEFAULT_TO,
       toIsCustom: Boolean(to),
-      from: from || DEFAULT_FROM,
-      msg: msg || DEFAULT_MSG,
-      msgIsCustom: Boolean(msg)
+      from: from || DEFAULT_FROM
     };
-    syncWishCardText();
     closeOverlays();
     showToast('Greeting updated');
   });
@@ -3801,11 +3597,9 @@
   document.getElementById('share-reset-btn').addEventListener('click', () => {
     inpTo.value = '';
     inpFrom.value = '';
-    inpMsg.value = '';
-    greeting = { to: DEFAULT_TO, toIsCustom: false, from: DEFAULT_FROM, msg: DEFAULT_MSG, msgIsCustom: false };
-    syncWishCardText();
+    greeting = { to: DEFAULT_TO, toIsCustom: false, from: DEFAULT_FROM };
     updateSharePreview();
-    showToast('Reset to common greeting');
+    showToast('Reset to default');
   });
 
   document.getElementById('share-copy-btn').addEventListener('click', async () => {
@@ -3842,18 +3636,17 @@
     a.click();
     showToast('Postcard PNG saved');
   }
-  document.getElementById('wish-save-btn').addEventListener('click', savePostcardPNG);
   document.getElementById('share-png-btn').addEventListener('click', savePostcardPNG);
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+    if (e.target && e.target.tagName === 'INPUT') {
       if (e.key === 'Escape') closeOverlays();
       return;
     }
     if (e.key === 'Escape') {
       closeOverlays();
-    } else if (e.key === ' ' && !wishOverlay.classList.contains('open') && !shareOverlay.classList.contains('open')) {
+    } else if (e.key === ' ' && !shareOverlay.classList.contains('open')) {
       e.preventDefault();
       hideSkyHint();
       launchRocket(VW * (0.16 + Math.random() * 0.68), VH * (0.18 + Math.random() * 0.28));
@@ -3867,9 +3660,6 @@
       Sound.playLantern();
     } else if (e.key === 'm' || e.key === 'M') {
       toggleSound();
-    } else if (e.key === 'c' || e.key === 'C') {
-      if (wishOverlay.classList.contains('open')) closeOverlays();
-      else { dismissEnvArrow(); lovePopup.classList.remove('visible'); syncWishCardText(); openOverlay(wishOverlay); }
     } else if (e.key === 'h' || e.key === 'H') {
       setUiHidden(!hud.classList.contains('hidden'));
     }
@@ -3878,7 +3668,7 @@
   /* =========================================================================
      12. BOOT!
   ========================================================================= */
-  window.addEventListener('resize', () => { resizeScene(); positionEnvArrow(); });
+  window.addEventListener('resize', resizeScene);
   resizeScene();
 
   // Unmuted by default: attempt immediate AudioContext start, plus seamless first-gesture unlock
@@ -3891,8 +3681,6 @@
   spawnSkyLantern(VW * 0.22);
   spawnSkyLantern(VW * 0.78);
   setTimeout(hideSkyHint, 10000);
-  // After 10 seconds on screen, gently point a bouncing arrow straight at the Wish envelope!
-  setTimeout(showEnvArrow, 10000);
 
   requestAnimationFrame(tick);
 })();
