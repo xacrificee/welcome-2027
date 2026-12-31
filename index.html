@@ -1,0 +1,3901 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d22">
+<title>Happy New Year 2027 — Midnight on the Rooftop</title>
+<style>
+  :root {
+    --abyss: #0a0d22;
+    --slate: #162145;
+    --slate-hi: #243366;
+    --brick: #2b1f2e;
+    --amber: #ffbe62;
+    --amber-dim: #c98a3f;
+    --ivory: #fff3d6;
+    --muted: #b9c4e6;
+    --rose: #ff6b81;
+    --mint: #63f2c8;
+    --panel-bg: rgba(11, 15, 36, 0.90);
+    --panel-border: rgba(255, 190, 98, 0.34);
+    --btn-bg: rgba(15, 22, 50, 0.78);
+    --btn-hover: rgba(34, 46, 92, 0.92);
+    --btn-border: rgba(185, 196, 230, 0.24);
+    --focus: #ffbe62;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--abyss);
+    color: var(--ivory);
+    font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--amber);
+    color: var(--abyss);
+  }
+
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--abyss);
+    cursor: crosshair;
+  }
+
+  #sky {
+    display: block;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    touch-action: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Subtle recessed pixel-stepped control dock */
+  #hud {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + var(--safe-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    background: rgba(9, 12, 30, 0.72);
+    border: 1px solid rgba(185, 196, 230, 0.18);
+    box-shadow: 0 10px 28px rgba(3, 5, 15, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 20;
+    max-width: calc(100vw - 20px);
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #hud::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border: 1px solid rgba(255, 243, 214, 0.05);
+    pointer-events: none;
+  }
+
+  #hud.hidden {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+    pointer-events: none;
+  }
+
+  .btn {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 11px;
+    margin: 0;
+    background: var(--btn-bg);
+    color: var(--ivory);
+    border: 1px solid var(--btn-border);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease, color 140ms ease;
+  }
+
+  .btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    shape-rendering: crispEdges;
+  }
+
+  .btn:hover {
+    background: var(--btn-hover);
+    border-color: rgba(255, 190, 98, 0.55);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    z-index: 2;
+  }
+
+  .btn-primary {
+    background: rgba(255, 190, 98, 0.16);
+    border-color: rgba(255, 190, 98, 0.62);
+    color: var(--ivory);
+  }
+
+  .btn-primary:hover {
+    background: rgba(255, 190, 98, 0.28);
+    border-color: var(--amber);
+  }
+
+  .btn-primary.active,
+  .btn.active {
+    background: rgba(255, 190, 98, 0.24);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .btn-icon {
+    width: 36px;
+    padding: 0;
+  }
+
+  .divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(185, 196, 230, 0.16);
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+
+  /* Restore button when UI hidden */
+  #show-ui-btn {
+    position: fixed;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + var(--safe-bottom));
+    z-index: 25;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 260ms ease, transform 260ms ease, background-color 140ms ease, border-color 140ms ease;
+    background: rgba(9, 12, 30, 0.68);
+  }
+
+  #show-ui-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Dedicated pixel-framed keepsake box for the 2027 reveal message */
+  #love-popup {
+    position: fixed;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%) scale(0.92);
+    width: max-content;
+    max-width: calc(100vw - 44px);
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(18, 25, 56, 0.94) 0%, rgba(10, 14, 34, 0.96) 100%);
+    border: 2px solid var(--amber-dim);
+    outline: 1px solid rgba(255, 243, 214, 0.14);
+    outline-offset: -6px;
+    box-shadow: 0 18px 44px rgba(3, 5, 18, 0.78);
+    color: var(--ivory);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 22;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #love-popup .love-line {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+  }
+
+  #love-popup .love-rule {
+    width: 36px;
+    height: 1px;
+    background: rgba(255, 190, 98, 0.48);
+  }
+
+  #love-popup .love-accent {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: var(--amber);
+  }
+
+  #love-popup.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Bouncing pixel arrow pointing right at the Wish envelope button after 10s */
+  #env-arrow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 24;
+    transition: opacity 360ms ease;
+    animation: envBob 0.95s ease-in-out infinite;
+  }
+
+  #env-arrow.visible {
+    opacity: 1;
+  }
+
+  #env-arrow .arrow-tag {
+    padding: 3px 7px;
+    background: rgba(11, 15, 38, 0.92);
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(3, 5, 18, 0.65);
+  }
+
+  #env-arrow svg {
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 2px 6px rgba(3, 5, 18, 0.9));
+    shape-rendering: crispEdges;
+  }
+
+  @keyframes envBob {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -9px; }
+  }
+
+  #btn-card.nudge {
+    border-color: var(--amber);
+    background: rgba(255, 190, 98, 0.22);
+    animation: envPulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes envPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 190, 98, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 190, 98, 0); }
+  }
+
+  /* Subtle toast for link copy / snapshot */
+  #toast {
+    position: fixed;
+    top: calc(16px + var(--safe-top));
+    left: 50%;
+    transform: translate(-50%, -14px);
+    padding: 8px 14px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--ivory);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(3, 5, 15, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Soft onboarding sky hint */
+  #sky-hint {
+    position: fixed;
+    left: 50%;
+    bottom: calc(68px + var(--safe-bottom));
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    color: rgba(255, 243, 214, 0.82);
+    text-shadow: 0 1px 0 rgba(10, 13, 34, 0.95), 0 0 10px rgba(10, 13, 34, 0.95);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 1;
+    transition: opacity 550ms ease;
+    white-space: nowrap;
+  }
+
+  #sky-hint.faded {
+    opacity: 0;
+  }
+
+  /* Wish Card Letter & Share Drawer */
+  .overlay-wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 9, 24, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  .overlay-wrap.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .card {
+    position: relative;
+    width: min(492px, 100%);
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    padding: 24px 26px 22px;
+    background: linear-gradient(180deg, rgba(22, 31, 66, 0.96) 0%, rgba(12, 16, 38, 0.98) 100%);
+    border: 2px solid var(--amber-dim);
+    outline: 1px solid rgba(255, 243, 214, 0.14);
+    outline-offset: -6px;
+    box-shadow: 0 22px 60px rgba(2, 4, 14, 0.78);
+    color: var(--ivory);
+    transform: translateY(14px) scale(0.985);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--amber-dim) transparent;
+  }
+
+  .overlay-wrap.open .card {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Crisp symmetric pixel corner accents */
+  .corner {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    pointer-events: none;
+  }
+  .corner.tl { top: 2px; left: 2px; }
+  .corner.tr { top: 2px; right: 2px; }
+  .corner.bl { bottom: 2px; left: 2px; }
+  .corner.br { bottom: 2px; right: 2px; }
+
+  .card-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+
+  .card-kicker-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 42px 16px;
+    color: var(--amber);
+  }
+
+  .card-kicker-rule .rule-line {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 190, 98, 0.34);
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+    text-wrap: balance;
+  }
+
+  .card-to {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  .card-body {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(255, 243, 214, 0.90);
+    max-width: 60ch;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .card-sign {
+    margin: 0 0 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(185, 196, 230, 0.16);
+  }
+
+  .card-actions .btn {
+    padding: 0 12px;
+  }
+
+  /* Share Form */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    background: rgba(8, 11, 26, 0.85);
+    border: 1px solid rgba(185, 196, 230, 0.28);
+    color: var(--ivory);
+    caret-color: var(--amber);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    user-select: text;
+    -webkit-user-select: text;
+    transition: border-color 140ms ease;
+  }
+
+  .field textarea {
+    min-height: 76px;
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: rgba(185, 196, 230, 0.56);
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+  }
+
+  .share-note {
+    margin: 0 0 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .link-preview {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: rgba(8, 11, 26, 0.72);
+    border: 1px solid rgba(185, 196, 230, 0.18);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    word-break: break-all;
+    max-height: 64px;
+    overflow-y: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  @media (max-width: 640px) {
+    #hud {
+      bottom: calc(14px + var(--safe-bottom));
+      gap: 5px;
+      padding: 5px;
+    }
+    .btn {
+      height: 38px;
+      padding: 0 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .btn-label-opt {
+      display: none;
+    }
+    .btn-icon {
+      width: 38px;
+      padding: 0;
+    }
+    .divider {
+      height: 18px;
+      margin: 0 1px;
+    }
+    #sky-hint {
+      bottom: calc(68px + var(--safe-bottom));
+      font-size: 12px;
+    }
+    .card {
+      padding: 22px 18px 18px;
+    }
+    .card-title {
+      font-size: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hud, #toast, #sky-hint, #love-popup, #env-arrow, .overlay-wrap, .card, .btn {
+      transition-duration: 0.01ms !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" aria-label="Interactive pixel-art New Year 2027 rooftop firework scene. Click or tap the sky to launch fireworks."></canvas>
+</div>
+
+<div id="sky-hint" aria-hidden="true">Click or tap the sky to launch fireworks</div>
+
+<div id="love-popup" role="status" aria-live="polite">
+  <span class="corner tl" aria-hidden="true"></span>
+  <span class="corner tr" aria-hidden="true"></span>
+  <span class="corner bl" aria-hidden="true"></span>
+  <span class="corner br" aria-hidden="true"></span>
+  <span class="love-line">Thanks for being my friend.</span>
+  <span class="love-rule" aria-hidden="true"></span>
+  <span class="love-accent">Love you.</span>
+</div>
+
+<div id="env-arrow" aria-hidden="true">
+  <span class="arrow-tag">Open this</span>
+  <svg viewBox="0 0 16 16" fill="none">
+    <rect x="6" y="1" width="4" height="7" fill="#ffbe62"/>
+    <rect x="2" y="7" width="12" height="2" fill="#fff3d6"/>
+    <rect x="3" y="9" width="10" height="2" fill="#ffbe62"/>
+    <rect x="5" y="11" width="6" height="2" fill="#ffbe62"/>
+    <rect x="7" y="13" width="2" height="2" fill="#fff3d6"/>
+  </svg>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<nav id="hud" aria-label="New Year card controls">
+  <button id="btn-finale" class="btn btn-primary" type="button" title="Run the 10-second countdown and midnight grand finale (F)">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="7" y="1" width="2" height="3" fill="currentColor"/>
+      <rect x="7" y="11" width="2" height="3" fill="currentColor"/>
+      <rect x="2" y="7" width="3" height="2" fill="currentColor"/>
+      <rect x="11" y="7" width="3" height="2" fill="currentColor"/>
+      <rect x="3" y="3" width="2" height="2" fill="#ffbe62"/>
+      <rect x="11" y="3" width="2" height="2" fill="#ffbe62"/>
+      <rect x="3" y="11" width="2" height="2" fill="#ff6b81"/>
+      <rect x="11" y="11" width="2" height="2" fill="#63f2c8"/>
+      <rect x="6" y="6" width="4" height="4" fill="#fff3d6"/>
+    </svg>
+    <span>Finale</span>
+  </button>
+
+  <button id="btn-lantern" class="btn" type="button" title="Release a glowing sky lantern (L)">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="5" y="2" width="6" height="1" fill="#ffbe62"/>
+      <rect x="4" y="3" width="8" height="7" fill="#ff9f4a"/>
+      <rect x="5" y="4" width="6" height="5" fill="#ffcf75"/>
+      <rect x="7" y="5" width="2" height="3" fill="#fff3d6"/>
+      <rect x="5" y="10" width="6" height="1" fill="#c98a3f"/>
+      <rect x="7" y="12" width="2" height="2" fill="#fff3d6"/>
+    </svg>
+    <span class="btn-label-opt">Lantern</span>
+  </button>
+
+  <button id="btn-card" class="btn" type="button" title="Open the New Year wish card (C)">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1" y="3" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="2" y="4" width="2" height="2" fill="#ffbe62"/>
+      <rect x="4" y="6" width="2" height="2" fill="#ffbe62"/>
+      <rect x="6" y="8" width="4" height="1" fill="#ffbe62"/>
+      <rect x="10" y="6" width="2" height="2" fill="#ffbe62"/>
+      <rect x="12" y="4" width="2" height="2" fill="#ffbe62"/>
+    </svg>
+    <span>Wish</span>
+  </button>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <button id="btn-sound" class="btn btn-icon active" type="button" aria-label="Toggle sound" aria-pressed="true" title="Toggle fireworks sound and midnight music box (M)">
+    <svg id="icon-sound-off" viewBox="0 0 16 16" fill="none" style="display:none" aria-hidden="true">
+      <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+      <rect x="5" y="5" width="1" height="6" fill="currentColor"/>
+      <rect x="6" y="4" width="1" height="8" fill="currentColor"/>
+      <rect x="7" y="3" width="1" height="10" fill="currentColor"/>
+      <rect x="10" y="5" width="1" height="2" fill="#ff6b81"/>
+      <rect x="11" y="7" width="2" height="2" fill="#ff6b81"/>
+      <rect x="13" y="5" width="1" height="2" fill="#ff6b81"/>
+      <rect x="10" y="9" width="1" height="2" fill="#ff6b81"/>
+      <rect x="13" y="9" width="1" height="2" fill="#ff6b81"/>
+    </svg>
+    <svg id="icon-sound-on" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+      <rect x="5" y="5" width="1" height="6" fill="currentColor"/>
+      <rect x="6" y="4" width="1" height="8" fill="currentColor"/>
+      <rect x="7" y="3" width="1" height="10" fill="currentColor"/>
+      <rect x="10" y="6" width="1" height="4" fill="#ffbe62"/>
+      <rect x="12" y="4" width="1" height="8" fill="#63f2c8"/>
+      <rect x="14" y="6" width="1" height="4" fill="#63f2c8"/>
+    </svg>
+  </button>
+
+  <button id="btn-share" class="btn btn-icon" type="button" aria-label="Personalize and share" title="Personalize message, copy link, or save postcard">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="10" y="2" width="4" height="4" fill="#ffbe62"/>
+      <rect x="2" y="6" width="4" height="4" fill="currentColor"/>
+      <rect x="10" y="10" width="4" height="4" fill="#63f2c8"/>
+      <rect x="6" y="5" width="2" height="1" fill="currentColor"/>
+      <rect x="8" y="4" width="2" height="1" fill="currentColor"/>
+      <rect x="6" y="10" width="2" height="1" fill="currentColor"/>
+      <rect x="8" y="11" width="2" height="1" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <button id="btn-hide" class="btn btn-icon" type="button" aria-label="Hide controls" title="Hide controls for clean view (H)">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="3" y="4" width="10" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="6" y="7" width="4" height="2" fill="#ffbe62"/>
+    </svg>
+  </button>
+</nav>
+
+<button id="show-ui-btn" class="btn" type="button" aria-label="Show controls">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <rect x="3" y="4" width="10" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="6" y="6" width="4" height="4" fill="#ffbe62"/>
+  </svg>
+  <span>Show Controls</span>
+</button>
+
+<!-- Wish Card Modal -->
+<div id="wish-overlay" class="overlay-wrap" role="dialog" aria-modal="true" aria-labelledby="wish-title" aria-hidden="true">
+  <div class="card">
+    <span class="corner tl" aria-hidden="true"></span>
+    <span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span>
+    <span class="corner br" aria-hidden="true"></span>
+    <button id="wish-close" class="btn btn-icon card-close" type="button" aria-label="Close wish card">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="4" height="4" fill="currentColor"/>
+        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <div class="card-kicker-rule" aria-hidden="true">
+      <span class="rule-line"></span>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
+        <rect x="7" y="1" width="2" height="14" fill="#ffbe62"/>
+        <rect x="1" y="7" width="14" height="2" fill="#ffbe62"/>
+        <rect x="5" y="5" width="6" height="6" fill="#fff3d6"/>
+      </svg>
+      <span class="rule-line"></span>
+    </div>
+
+    <h2 id="wish-title" class="card-title">Happy New Year 2027</h2>
+    <p id="wish-to" class="card-to"></p>
+    <p id="wish-body" class="card-body"></p>
+    <p id="wish-from" class="card-sign"></p>
+
+    <div class="card-actions">
+      <button id="wish-finale-btn" class="btn btn-primary" type="button">Launch Midnight Show</button>
+      <button id="wish-save-btn" class="btn" type="button">Save Postcard PNG</button>
+      <button id="wish-customize-btn" class="btn" type="button">Personalize</button>
+    </div>
+  </div>
+</div>
+
+<!-- Personalize & Share Modal -->
+<div id="share-overlay" class="overlay-wrap" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-hidden="true">
+  <div class="card">
+    <span class="corner tl" aria-hidden="true"></span>
+    <span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span>
+    <span class="corner br" aria-hidden="true"></span>
+    <button id="share-close" class="btn btn-icon card-close" type="button" aria-label="Close share panel">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="6" y="6" width="4" height="4" fill="currentColor"/>
+        <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="10" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <h2 id="share-title" class="card-title" style="margin-bottom:6px">Personalize &amp; Share</h2>
+    <p class="share-note">Leave fields blank to send one common greeting to everyone, or fill them in to create a custom link (saved in the URL hash/query — nothing leaves your browser).</p>
+
+    <div class="field">
+      <label for="inp-to">To (optional)</label>
+      <input id="inp-to" type="text" maxlength="42" placeholder="Everyone, or a friend's name">
+    </div>
+    <div class="field">
+      <label for="inp-from">From (optional)</label>
+      <input id="inp-from" type="text" maxlength="42" placeholder="Your name">
+    </div>
+    <div class="field">
+      <label for="inp-msg">Wish note (optional)</label>
+      <textarea id="inp-msg" maxlength="460" placeholder="Write a heartfelt note for your friend..."></textarea>
+    </div>
+
+    <div class="card-actions">
+      <button id="share-copy-btn" class="btn btn-primary" type="button">Copy Share Link</button>
+      <button id="share-apply-btn" class="btn" type="button">Apply Preview</button>
+      <button id="share-reset-btn" class="btn" type="button">Reset Default</button>
+      <button id="share-png-btn" class="btn" type="button">Save PNG</button>
+    </div>
+    <div id="share-url-preview" class="link-preview" aria-label="Generated share link"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     0. UTILITIES, PALETTE & URL PERSONALIZATION
+  ========================================================================= */
+  const TARGET_YEAR = 2027;
+  const DEFAULT_TO = 'legend';
+  const DEFAULT_MSG =
+    'Ek aur saal nikal gaya aur hum dono abhi tak survive kar gaye — honestly, bada achievement hai.\n\n' +
+    '2026 mein jitni bhi overthinking, aadhe-adhure plans, aur "kal se gym / kal se padhai" wali baatein hui hain na, un sab ka asli maza tumhare saath hi tha. ' +
+    'Thank you mujhe jhelne ke liye, seriously patience level 100.\n\n' +
+    'Ab 2027 aa gaya hai — toh dua hai ki bank balance bada ho, sleep schedule theek ho (chances kam hain par try karte hain), aur naye saal mein bhi humari dosti itni hi solid rahe.\n\n' +
+    'Happy New Year, mere favorite headache. Love you yaar!';
+  const DEFAULT_FROM = '';
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function sanitizeParam(str, maxLen) {
+    if (!str) return '';
+    return String(str).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+  }
+
+  function loadGreetingFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const to = sanitizeParam(params.get('to'), 42);
+    const from = sanitizeParam(params.get('from'), 42);
+    const msg = sanitizeParam(params.get('msg'), 460);
+    return {
+      to: to || DEFAULT_TO,
+      toIsCustom: Boolean(to),
+      from: from || DEFAULT_FROM,
+      msg: msg || DEFAULT_MSG,
+      msgIsCustom: Boolean(msg)
+    };
+  }
+
+  let greeting = loadGreetingFromUrl();
+
+  const IS_LE = new Uint8Array(new Uint32Array([0x0a0b0c0d]).buffer)[0] === 0x0d;
+  function packRGB(r, g, b) {
+    r = r < 0 ? 0 : r > 255 ? 255 : r | 0;
+    g = g < 0 ? 0 : g > 255 ? 255 : g | 0;
+    b = b < 0 ? 0 : b > 255 ? 255 : b | 0;
+    return IS_LE ? (0xff000000 | (b << 16) | (g << 8) | r) : ((r << 24) | (g << 16) | (b << 8) | 0xff);
+  }
+  function hexToRGB(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function seeded(seed) {
+    let s = seed | 0;
+    return () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // 4x4 Bayer ordered dither matrix (0..15)
+  const BAYER4 = [
+     0,  8,  2, 10,
+    12,  4, 14,  6,
+     3, 11,  1,  9,
+    15,  7, 13,  5
+  ];
+
+  // Curated nostalgic twilight + tungsten + harbor pyrotechnic palettes
+  const SKY_STOPS = [
+    hexToRGB('#090c1f'), // zenith abyss
+    hexToRGB('#0f1636'),
+    hexToRGB('#162148'), // harbor slate
+    hexToRGB('#1f2c5b'),
+    hexToRGB('#2b3360'),
+    hexToRGB('#3b325c')  // warm horizon plum-haze
+  ];
+
+  const FW_PALETTES = [
+    // Warm Champagne Gold
+    { name: 'gold',   core: hexToRGB('#fffbe6'), hi: hexToRGB('#ffd56b'), mid: hexToRGB('#ff9b3d'), lo: hexToRGB('#b84b2a') },
+    // Rosewater Coral
+    { name: 'rose',   core: hexToRGB('#fff0f3'), hi: hexToRGB('#ff8fa3'), mid: hexToRGB('#ff4d72'), lo: hexToRGB('#99244f') },
+    // Harbor Mint
+    { name: 'mint',   core: hexToRGB('#e8fff8'), hi: hexToRGB('#75ffd8'), mid: hexToRGB('#2bcfa6'), lo: hexToRGB('#186e68') },
+    // Cerulean Flare
+    { name: 'blue',   core: hexToRGB('#eef7ff'), hi: hexToRGB('#85ccff'), mid: hexToRGB('#3b8eff'), lo: hexToRGB('#25429e') },
+    // Royal Orchid
+    { name: 'orchid', core: hexToRGB('#fcf0ff'), hi: hexToRGB('#dfb0ff'), mid: hexToRGB('#b066ff'), lo: hexToRGB('#5c279c') },
+    // Peach Spark
+    { name: 'peach',  core: hexToRGB('#fff5e6'), hi: hexToRGB('#ffba80'), mid: hexToRGB('#ff7247'), lo: hexToRGB('#9c312e') },
+    // Silver Ice
+    { name: 'silver', core: hexToRGB('#ffffff'), hi: hexToRGB('#d6e7ff'), mid: hexToRGB('#89b2e8'), lo: hexToRGB('#435b8a') },
+    // Citron Lime-Gold
+    { name: 'lime',   core: hexToRGB('#fcffe8'), hi: hexToRGB('#dff777'), mid: hexToRGB('#88d13b'), lo: hexToRGB('#3c782c') }
+  ];
+
+  /* =========================================================================
+     1. BITMAP PIXEL FONT ENGINE (5x7 readable + 7x9 sculpted display)
+  ========================================================================= */
+  const FONT5 = {
+    'A': ['.###.','#...#','#...#','#####','#...#','#...#','#...#'],
+    'B': ['####.','#...#','#...#','####.','#...#','#...#','####.'],
+    'C': ['.####','#....','#....','#....','#....','#....','.####'],
+    'D': ['####.','#...#','#...#','#...#','#...#','#...#','####.'],
+    'E': ['#####','#....','#....','####.','#....','#....','#####'],
+    'F': ['#####','#....','#....','####.','#....','#....','#....'],
+    'G': ['.####','#....','#....','#..##','#...#','#...#','.####'],
+    'H': ['#...#','#...#','#...#','#####','#...#','#...#','#...#'],
+    'I': ['.###.','..#..','..#..','..#..','..#..','..#..','.###.'],
+    'J': ['..###','...#.','...#.','...#.','#..#.','#..#.','.##..'],
+    'K': ['#...#','#..#.','#.#..','##...','#.#..','#..#.','#...#'],
+    'L': ['#....','#....','#....','#....','#....','#....','#####'],
+    'M': ['#...#','##.##','#.#.#','#.#.#','#...#','#...#','#...#'],
+    'N': ['#...#','##..#','#.#.#','#..##','#...#','#...#','#...#'],
+    'O': ['.###.','#...#','#...#','#...#','#...#','#...#','.###.'],
+    'P': ['####.','#...#','#...#','####.','#....','#....','#....'],
+    'Q': ['.###.','#...#','#...#','#...#','#.#.#','#..#.','.##.#'],
+    'R': ['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],
+    'S': ['.####','#....','#....','.###.','....#','....#','####.'],
+    'T': ['#####','..#..','..#..','..#..','..#..','..#..','..#..'],
+    'U': ['#...#','#...#','#...#','#...#','#...#','#...#','.###.'],
+    'V': ['#...#','#...#','#...#','#...#','#...#','.#.#.','..#..'],
+    'W': ['#...#','#...#','#...#','#.#.#','#.#.#','##.##','#...#'],
+    'X': ['#...#','#...#','.#.#.','..#..','.#.#.','#...#','#...#'],
+    'Y': ['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..'],
+    'Z': ['#####','....#','...#.','..#..','.#...','#....','#####'],
+    '0': ['.###.','#..##','#.#.#','#.#.#','##..#','#...#','.###.'],
+    '1': ['..#..','.##..','..#..','..#..','..#..','..#..','.###.'],
+    '2': ['.###.','#...#','....#','..##.','.#...','#....','#####'],
+    '3': ['####.','....#','....#','.###.','....#','....#','####.'],
+    '4': ['...#.','..##.','.#.#.','#..#.','#####','...#.','...#.'],
+    '5': ['#####','#....','####.','....#','....#','#...#','.###.'],
+    '6': ['.###.','#....','####.','#...#','#...#','#...#','.###.'],
+    '7': ['#####','....#','...#.','..#..','.#...','.#...','.#...'],
+    '8': ['.###.','#...#','#...#','.###.','#...#','#...#','.###.'],
+    '9': ['.###.','#...#','#...#','.####','....#','...#.','.###.'],
+    ':': ['.....','..#..','..#..','.....','..#..','..#..','.....'],
+    '.': ['.....','.....','.....','.....','.....','..#..','..#..'],
+    ',': ['.....','.....','.....','.....','..#..','..#..','.#...'],
+    '!': ['..#..','..#..','..#..','..#..','..#..','.....','..#..'],
+    '?': ['.###.','#...#','...#.','..#..','..#..','.....','..#..'],
+    '-': ['.....','.....','.....','#####','.....','.....','.....'],
+    "'": ['..#..','..#..','.#...','.....','.....','.....','.....'],
+    '"': ['.#.#.','.#.#.','.....','.....','.....','.....','.....'],
+    '/': ['....#','...#.','...#.','..#..','.#...','.#...','#....'],
+    '&': ['.##..','#..#.','.#.#.','.##..','#..##','#..#.','.###.'],
+    '+': ['.....','..#..','..#..','#####','..#..','..#..','.....'],
+    '*': ['..#..','#.#.#','.###.','..#..','.###.','#.#.#','..#..'],
+    '♥': ['.#.#.','#####','#####','#####','.###.','..#..','.....'],
+    ' ': ['.....','.....','.....','.....','.....','.....','.....']
+  };
+
+  // Sculpted 7x9 thick pixel display font for "2027", countdown "10..1", banner
+  const FONT7 = {
+    '0': ['..###..','.#####.','##...##','##..###','##.#.##','###..##','##...##','.#####.','..###..'],
+    '1': ['..###..','.####..','..###..','..###..','..###..','..###..','..###..','.#####.','.#####.'],
+    '2': ['.#####.','#######','##...##','....##.','..###..','.###...','##.....','#######','#######'],
+    '3': ['.#####.','#######','....###','..####.','..####.','....###','##..###','#######','.#####.'],
+    '4': ['...###.','..####.','.#####.','###.##.','##..##.','#######','#######','....##.','....##.'],
+    '5': ['#######','#######','##.....','######.','#######','....###','##..###','#######','.#####.'],
+    '6': ['.#####.','###.###','##.....','######.','#######','##...##','##...##','#######','.#####.'],
+    '7': ['#######','#######','....###','...###.','..###..','..###..','..##...','..##...','..##...'],
+    '8': ['.#####.','#######','##...##','.#####.','.#####.','##...##','##...##','#######','.#####.'],
+    '9': ['.#####.','#######','##...##','#######','.######','....###','##..###','#######','.#####.'],
+    ':': ['.......','..###..','..###..','.......','.......','..###..','..###..','.......','.......'],
+    'H': ['##...##','##...##','##...##','#######','#######','##...##','##...##','##...##','##...##'],
+    'A': ['.#####.','#######','##...##','##...##','#######','#######','##...##','##...##','##...##'],
+    'P': ['######.','#######','##...##','##...##','#######','######.','##.....','##.....','##.....'],
+    'Y': ['##...##','##...##','.#####.','..###..','..###..','..###..','..###..','..###..','..###..'],
+    'N': ['##...##','###..##','####.##','##.####','##..###','##...##','##...##','##...##','##...##'],
+    'E': ['#######','#######','##.....','######.','######.','##.....','##.....','#######','#######'],
+    'W': ['##...##','##...##','##...##','##.#.##','##.#.##','##.#.##','#######','.#####.','.#...#.'],
+    'R': ['######.','#######','##...##','##...##','#######','#####..','##.##..','##..##.','##...##'],
+    ' ': ['...','...','...','...','...','...','...','...','...']
+  };
+
+  /* =========================================================================
+     2. WEB AUDIO SYNTHESIS ENGINE (Zero External Files)
+  ========================================================================= */
+  const Sound = (() => {
+    let ctx = null;
+    let noiseBuf = null;
+    let enabled = true;
+    let masterGain = null;
+
+    function ensureCtx() {
+      if (ctx) return true;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.65;
+      masterGain.connect(ctx.destination);
+      // Pre-generate 2s of filtered-ready white/pinkish noise
+      const len = ctx.sampleRate * 2;
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        data[i] = clamp((b0 + b1 + b2 + w * 0.35) * 1.6, -1, 1);
+      }
+      return true;
+    }
+
+    function setEnabled(on) {
+      enabled = on;
+      if (on && ensureCtx() && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      if (masterGain && ctx) {
+        masterGain.gain.setTargetAtTime(on ? 0.65 : 0.0, ctx.currentTime, 0.04);
+      }
+    }
+
+    function unlockIfEnabled() {
+      if (!enabled) return;
+      if (ensureCtx() && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+    }
+
+    function makePanner(pan) {
+      if (ctx.createStereoPanner) {
+        const p = ctx.createStereoPanner();
+        p.pan.value = clamp(pan, -0.85, 0.85);
+        p.connect(masterGain);
+        return p;
+      }
+      return masterGain;
+    }
+
+    function playLaunch(pan = 0, high = false) {
+      if (!enabled || !ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const out = makePanner(pan);
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = high ? 6.5 : 3.2;
+      filter.frequency.setValueAtTime(high ? 1100 : 750, now);
+      filter.frequency.exponentialRampToValueAtTime(high ? 2900 : 2100, now + 0.42);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(high ? 0.06 : 0.045, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(out);
+      src.start(now, Math.random() * 0.5, 0.55);
+    }
+
+    function playBoom(power = 1, pan = 0) {
+      if (!enabled || !ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const out = makePanner(pan);
+
+      // Sub thump
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(98 + Math.random() * 18, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.24 + power * 0.14);
+      const og = ctx.createGain();
+      og.gain.setValueAtTime(0.001, now);
+      og.gain.linearRampToValueAtTime(clamp(0.24 * power, 0.08, 0.42), now + 0.008);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.34 + power * 0.18);
+      osc.connect(og);
+      og.connect(out);
+      osc.start(now);
+      osc.stop(now + 0.65);
+
+      // Filtered boom burst + soft harbor echo tail
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(1900 + power * 800, now);
+      lp.frequency.exponentialRampToValueAtTime(240, now + 0.75 + power * 0.45);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.001, now);
+      ng.gain.linearRampToValueAtTime(clamp(0.22 * power, 0.08, 0.36), now + 0.012);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.85 + power * 0.55);
+      src.connect(lp);
+      lp.connect(ng);
+      ng.connect(out);
+      src.start(now, Math.random() * 0.3, 1.5);
+
+      // Distant echo across the water
+      const echo = ctx.createBufferSource();
+      echo.buffer = noiseBuf;
+      const elp = ctx.createBiquadFilter();
+      elp.type = 'lowpass';
+      elp.frequency.setValueAtTime(420, now + 0.28);
+      const eg = ctx.createGain();
+      eg.gain.setValueAtTime(0.0001, now + 0.28);
+      eg.gain.linearRampToValueAtTime(0.055 * power, now + 0.36);
+      eg.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+      echo.connect(elp);
+      elp.connect(eg);
+      eg.connect(makePanner(-pan * 0.4));
+      echo.start(now + 0.28, Math.random() * 0.8, 0.95);
+    }
+
+    function playCrackle(pan = 0, pops = 5) {
+      if (!enabled || !ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const out = makePanner(pan);
+      for (let i = 0; i < pops; i++) {
+        const t = now + i * 0.045 + Math.random() * 0.06;
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 1800 + Math.random() * 2400;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.055, t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+        src.connect(hp);
+        hp.connect(g);
+        g.connect(out);
+        src.start(t, Math.random() * 1.2, 0.06);
+      }
+    }
+
+    function playChime(midi, vol = 0.08, dur = 1.4, pan = 0) {
+      if (!enabled || !ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const out = makePanner(pan);
+
+      const osc1 = ctx.createOscillator();
+      osc1.type = 'triangle';
+      osc1.frequency.value = freq;
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.value = freq * 2.0;
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, now);
+      g2.gain.linearRampToValueAtTime(vol * 0.28, now + 0.008);
+      g2.gain.exponentialRampToValueAtTime(0.0006, now + dur * 0.45);
+
+      osc1.connect(g);
+      osc2.connect(g2);
+      g.connect(out);
+      g2.connect(out);
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+    }
+
+    function playCountdownTick(sec) {
+      if (sec === 0) {
+        playChime(72, 0.14, 2.2, -0.2);
+        playChime(76, 0.12, 2.2, 0);
+        playChime(79, 0.12, 2.2, 0.2);
+        playChime(84, 0.14, 2.6, 0);
+      } else {
+        playChime(sec <= 3 ? 79 : 72, sec <= 3 ? 0.11 : 0.075, 0.42, 0);
+      }
+    }
+
+    let melodyTimers = [];
+    function playAuldLangSyne() {
+      melodyTimers.forEach(clearTimeout);
+      melodyTimers = [];
+      if (!enabled) return;
+      // Gentle music-box opening phrase of Auld Lang Syne (C major, warm celesta)
+      const notes = [
+        [0, 60, 0.55], [460, 65, 0.85], [1080, 65, 0.35], [1380, 65, 0.55], [1840, 69, 0.65],
+        [2320, 67, 0.85], [2940, 65, 0.35], [3240, 67, 0.55], [3720, 69, 0.55],
+        [4180, 65, 0.85], [4780, 65, 0.35], [5080, 69, 0.55], [5560, 72, 0.65],
+        [6040, 74, 1.55],
+        // Reply phrase
+        [7200, 74, 0.55], [7680, 72, 0.85], [8300, 69, 0.35], [8600, 69, 0.55], [9080, 65, 0.65],
+        [9560, 67, 0.85], [10160, 65, 0.35], [10480, 67, 0.55], [10960, 69, 0.55],
+        [11440, 65, 0.85], [12060, 62, 0.35], [12380, 62, 0.55], [12860, 60, 0.65],
+        [13360, 65, 2.0]
+      ];
+      notes.forEach(([ms, midi, dur]) => {
+        const id = setTimeout(() => {
+          playChime(midi, 0.085, dur * 1.45, Math.sin(ms * 0.001) * 0.28);
+          playChime(midi - 12, 0.032, dur * 1.6, 0);
+        }, ms);
+        melodyTimers.push(id);
+      });
+    }
+
+    function playLantern() {
+      playChime(76, 0.06, 0.9, -0.1);
+      setTimeout(() => playChime(81, 0.05, 1.1, 0.1), 110);
+    }
+
+    return {
+      isEnabled: () => enabled,
+      setEnabled,
+      unlockIfEnabled,
+      playLaunch,
+      playBoom,
+      playCrackle,
+      playChime,
+      playCountdownTick,
+      playAuldLangSyne,
+      playLantern
+    };
+  })();
+
+  /* =========================================================================
+     3. VIRTUAL PIXEL BUFFER & SCENE GEOMETRY
+  ========================================================================= */
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  let VW = 480, VH = 270, SCALE = 3;
+  let imgData = null;
+  let fb = null;         // Uint32Array active frame buffer
+  let bgBuf = null;      // Uint32Array static sky + moon + mountains + bridge + distant city + base buildings
+  let maskBuf = null;    // Uint8Array: 0=sky, 1=mtn/far, 2=building, 3=water, 4=rooftop_fg, 5=rooftop_rim
+  let edgeRimX = [];     // Fast list of rooftop rim/building edge pixels? We'll use maskBuf directly for local glows!
+
+  // Scene layout anchors
+  let HORIZON_Y = 178;
+  let WATER_TOP = 180;
+  let WATER_BOT = 232;
+  let ROOF_Y = 236;
+  let MOON_X = 92, MOON_Y = 54, MOON_R = 13;
+  let FERRIS = { x: 350, y: 158, r: 22 };
+  let BRIDGE = { x1: 0, x2: 200, yDeck: 174 };
+  let BARGES = [];
+  let STARS = [];
+  let CLOUDS = [];
+  let WINDOWS = [];        // animated flickering windows
+  let BEACONS = [];        // blinking red rooftop aviation lights
+  let STREETLAMPS = [];    // glowing harbor seawall lamps
+  let STRING_LIGHTS = [];  // overhead festoon light positions
+  let CHARACTERS = [];     // cozy rooftop friends
+  let CAT = { x: 0, y: 0, perkTimer: 0, blinkTimer: 3.0 };
+  let BOATS = [];          // gently gliding harbor ferries
+  let TRAFFIC = [];        // tiny cars on the distant bridge
+  let ROOF_CRATE = { x: 0, y: 0 };
+  let BUILDINGS = [];      // metadata for building rim-lighting & spire lights
+  let BUNTING = [];
+  let POTTED = [];
+  let POLES = [];
+  let CAT_POST = { x: 0, y: 0 };
+
+  // Dynamic entities
+  let rockets = [];
+  let particles = [];
+  let smoke = [];
+  let lanterns = [];
+  let shootingStars = [];
+  let glows = [];          // active light blooms {x, y, r, rgb, strength}
+  let fountains = [];      // rooftop golden fountain showers
+  let screenFlash = { r: 0, g: 0, b: 0, a: 0 };
+  let shake = { x: 0, y: 0, power: 0 };
+
+  // Show choreography state — opens with a punchy 3-second countdown straight into a massive 2027 explosion!
+  let time = 0;
+  let mode = 'final10';       // 'final10' | 'finale' | 'celebration'
+  let countdownDuration = 3;  // 3s dramatic intro on load; 10s when user clicks Finale
+  let finaleElapsed = 0;
+  let finaleTextTriggered = false;
+  let lastFinalSec = -1;
+  let fakeCountdownStart = 0;
+  let nextAutoRocket = 1.6;
+  let nextLanternTime = 2.6;
+  let nextShootingStar = 5.5;
+  let nextFountain = 6.5;
+  let showPromptHint = true;
+  let midnightAutoPlayed = false;
+
+  // Compute remaining ms until Jan 1, 2027 00:00:00 local time
+  function getRealMsToNewYear() {
+    const now = new Date();
+    const target = new Date(TARGET_YEAR, 0, 1, 0, 0, 0, 0);
+    return target.getTime() - now.getTime();
+  }
+
+  function resizeScene() {
+    const vpW = window.innerWidth;
+    const vpH = window.innerHeight;
+    // Choose crisp integer pixel scale so scene fills viewport cleanly with gorgeous pixel heft
+    if (vpW < 520) {
+      SCALE = vpW < 340 ? 1 : 2;
+    } else if (vpW >= 2400) {
+      SCALE = 5;
+    } else if (vpW >= 1650) {
+      SCALE = 4;
+    } else if (vpW >= 1020) {
+      SCALE = 3;
+    } else {
+      SCALE = 2;
+    }
+
+    // Ensure reasonable virtual dimensions on extreme aspect ratios
+    while (Math.ceil(vpW / SCALE) > 540 || Math.ceil(vpH / SCALE) > 460) {
+      SCALE++;
+    }
+    VW = Math.max(180, Math.ceil(vpW / SCALE));
+    VH = Math.max(180, Math.ceil(vpH / SCALE));
+
+    canvas.width = VW;
+    canvas.height = VH;
+    canvas.style.width = (VW * SCALE) + 'px';
+    canvas.style.height = (VH * SCALE) + 'px';
+    ctx.imageSmoothingEnabled = false;
+
+    imgData = ctx.createImageData(VW, VH);
+    fb = new Uint32Array(imgData.data.buffer);
+    bgBuf = new Uint32Array(VW * VH);
+    maskBuf = new Uint8Array(VW * VH);
+
+    buildStaticScene();
+  }
+
+  /* =========================================================================
+     4. PIXEL DRAWING PRIMITIVES (Into target Uint32Array)
+  ========================================================================= */
+  function setPx(buf, x, y, col) {
+    x |= 0; y |= 0;
+    if (x < 0 || x >= VW || y < 0 || y >= VH) return;
+    buf[y * VW + x] = col;
+  }
+
+  function fillRect(buf, x, y, w, h, col, mask, maskVal) {
+    const x0 = Math.max(0, x | 0);
+    const y0 = Math.max(0, y | 0);
+    const x1 = Math.min(VW, (x + w) | 0);
+    const y1 = Math.min(VH, (y + h) | 0);
+    for (let yy = y0; yy < y1; yy++) {
+      const row = yy * VW;
+      for (let xx = x0; xx < x1; xx++) {
+        buf[row + xx] = col;
+        if (mask !== undefined) mask[row + xx] = maskVal;
+      }
+    }
+  }
+
+  function blendPx(x, y, r, g, b, a) {
+    x |= 0; y |= 0;
+    if (x < 0 || x >= VW || y < 0 || y >= VH || a <= 0) return;
+    if (a >= 1) {
+      fb[y * VW + x] = packRGB(r, g, b);
+      return;
+    }
+    const i = y * VW + x;
+    const dst = fb[i];
+    let dr, dg, db;
+    if (IS_LE) {
+      dr = dst & 255; dg = (dst >> 8) & 255; db = (dst >> 16) & 255;
+    } else {
+      dr = (dst >> 24) & 255; dg = (dst >> 16) & 255; db = (dst >> 8) & 255;
+    }
+    const inv = 1 - a;
+    fb[i] = packRGB(dr * inv + r * a, dg * inv + g * a, db * inv + b * a);
+  }
+
+  function addPx(x, y, r, g, b, k) {
+    x |= 0; y |= 0;
+    if (x < 0 || x >= VW || y < 0 || y >= VH || k <= 0) return;
+    const i = y * VW + x;
+    const dst = fb[i];
+    let dr, dg, db;
+    if (IS_LE) {
+      dr = dst & 255; dg = (dst >> 8) & 255; db = (dst >> 16) & 255;
+    } else {
+      dr = (dst >> 24) & 255; dg = (dst >> 16) & 255; db = (dst >> 8) & 255;
+    }
+    fb[i] = packRGB(dr + r * k, dg + g * k, db + b * k);
+  }
+
+  function addDitherGlow(cx, cy, rad, rgb, strength, maxMask = 255) {
+    const x0 = Math.max(0, Math.floor(cx - rad));
+    const x1 = Math.min(VW - 1, Math.ceil(cx + rad));
+    const y0 = Math.max(0, Math.floor(cy - rad));
+    const y1 = Math.min(VH - 1, Math.ceil(cy + rad));
+    const r2 = rad * rad;
+    const cr = rgb[0], cg = rgb[1], cb = rgb[2];
+    for (let y = y0; y <= y1; y++) {
+      const dy = y - cy;
+      const dy2 = dy * dy;
+      const row = y * VW;
+      const by = (y & 3) << 2;
+      for (let x = x0; x <= x1; x++) {
+        if (maxMask < 255 && maskBuf[row + x] > maxMask) continue;
+        const dx = x - cx;
+        const d2 = dx * dx + dy2;
+        if (d2 >= r2) continue;
+        const f = 1 - Math.sqrt(d2) / rad;
+        const falloff = f * f * strength;
+        const thresh = (BAYER4[by | (x & 3)] + 0.5) / 16;
+        // Soft stepped dithered pixel glow
+        const q = Math.floor(falloff * 4 + thresh) * 0.25;
+        if (q > 0) addPx(x, y, cr, cg, cb, q);
+      }
+    }
+  }
+
+  function drawLinePx(buf, x0, y0, x1, y1, col, mask, maskVal) {
+    x0 |= 0; y0 |= 0; x1 |= 0; y1 |= 0;
+    let dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+    let dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+    let err = dx + dy;
+    for (;;) {
+      if (x0 >= 0 && x0 < VW && y0 >= 0 && y0 < VH) {
+        buf[y0 * VW + x0] = col;
+        if (mask !== undefined) mask[y0 * VW + x0] = maskVal;
+      }
+      if (x0 === x1 && y0 === y1) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+  }
+
+  function drawCircleOutline(x0, y0, r, col, buf = fb) {
+    x0 |= 0; y0 |= 0; r |= 0;
+    let x = r, y = 0, err = 1 - x;
+    while (x >= y) {
+      setPx(buf, x0 + x, y0 + y, col); setPx(buf, x0 + y, y0 + x, col);
+      setPx(buf, x0 - y, y0 + x, col); setPx(buf, x0 - x, y0 + y, col);
+      setPx(buf, x0 - x, y0 - y, col); setPx(buf, x0 - y, y0 - x, col);
+      setPx(buf, x0 + y, y0 - x, col); setPx(buf, x0 + x, y0 - y, col);
+      y++;
+      if (err < 0) err += 2 * y + 1;
+      else { x--; err += 2 * (y - x + 1); }
+    }
+  }
+
+  function fillCircle(buf, cx, cy, r, col, mask, maskVal) {
+    const r2 = r * r;
+    const x0 = Math.max(0, Math.floor(cx - r));
+    const x1 = Math.min(VW - 1, Math.ceil(cx + r));
+    const y0 = Math.max(0, Math.floor(cy - r));
+    const y1 = Math.min(VH - 1, Math.ceil(cy + r));
+    for (let y = y0; y <= y1; y++) {
+      const dy = y - cy;
+      const row = y * VW;
+      for (let x = x0; x <= x1; x++) {
+        const dx = x - cx;
+        if (dx * dx + dy * dy <= r2) {
+          buf[row + x] = col;
+          if (mask !== undefined) mask[row + x] = maskVal;
+        }
+      }
+    }
+  }
+
+  function drawText5(text, x, y, colRGB, outlineRGB = null, center = false, scale = 1, alpha = 1) {
+    const str = String(text);
+    const charW = 6 * scale;
+    const totalW = str.length * charW - scale;
+    let cx = Math.round(center ? x - totalW / 2 : x);
+    const cy = Math.round(y);
+    const r = colRGB[0], g = colRGB[1], b = colRGB[2];
+    const or = outlineRGB ? outlineRGB[0] : 0;
+    const og = outlineRGB ? outlineRGB[1] : 0;
+    const ob = outlineRGB ? outlineRGB[2] : 0;
+
+    for (let pass = outlineRGB ? 0 : 1; pass < 2; pass++) {
+      let px = cx;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i].toUpperCase();
+        const glyph = FONT5[ch] || FONT5[' '];
+        for (let gy = 0; gy < 7; gy++) {
+          const line = glyph[gy];
+          for (let gx = 0; gx < 5; gx++) {
+            if (line[gx] === '#') {
+              const tx = px + gx * scale;
+              const ty = cy + gy * scale;
+              if (pass === 0) {
+                for (let sy = -1; sy <= scale; sy++) {
+                  for (let sx = -1; sx <= scale; sx++) {
+                    if (sx >= 0 && sx < scale && sy >= 0 && sy < scale) continue;
+                    if (Math.abs(sx - (scale - 1) / 2) + Math.abs(sy - (scale - 1) / 2) > scale + 0.5 && scale === 1) continue;
+                    blendPx(tx + sx, ty + sy, or, og, ob, alpha * 0.85);
+                  }
+                }
+                // solid drop shadow
+                blendPx(tx, ty + scale, or, og, ob, alpha * 0.72);
+              } else {
+                for (let sy = 0; sy < scale; sy++) {
+                  for (let sx = 0; sx < scale; sx++) {
+                    blendPx(tx + sx, ty + sy, r, g, b, alpha);
+                  }
+                }
+              }
+            }
+          }
+        }
+        px += charW;
+      }
+    }
+  }
+
+  function measureText7(text, scale = 1, gap = 1) {
+    let w = 0;
+    for (let i = 0; i < text.length; i++) {
+      const g = FONT7[text[i].toUpperCase()] || FONT7[' '];
+      w += (g[0].length + gap) * scale;
+    }
+    return Math.max(0, w - gap * scale);
+  }
+
+  function drawText7(text, x, y, topRGB, botRGB, outlineRGB, center = false, scale = 1, alpha = 1, shimmer = 0) {
+    const str = String(text).toUpperCase();
+    const gap = 1;
+    const totalW = measureText7(str, scale, gap);
+    const startX = Math.round(center ? x - totalW / 2 : x);
+    const startY = Math.round(y);
+    const or = outlineRGB[0], og = outlineRGB[1], ob = outlineRGB[2];
+
+    for (let pass = 0; pass < 2; pass++) {
+      let px = startX;
+      for (let i = 0; i < str.length; i++) {
+        const g = FONT7[str[i]] || FONT7[' '];
+        const gw = g[0].length;
+        for (let gy = 0; gy < 9; gy++) {
+          const line = g[gy];
+          const t = gy / 8;
+          let r = lerp(topRGB[0], botRGB[0], t);
+          let gr = lerp(topRGB[1], botRGB[1], t);
+          let b = lerp(topRGB[2], botRGB[2], t);
+          if (gy === 0) { r = Math.min(255, r + 28); gr = Math.min(255, gr + 24); b = Math.min(255, b + 16); }
+          for (let gx = 0; gx < gw; gx++) {
+            if (line[gx] !== '#') continue;
+            const tx = px + gx * scale;
+            const ty = startY + gy * scale;
+            if (pass === 0) {
+              for (let sy = -1; sy <= scale + 1; sy++) {
+                for (let sx = -1; sx <= scale; sx++) {
+                  if (sx >= 0 && sx < scale && sy >= 0 && sy < scale) continue;
+                  // chunky pixel outline + deeper bottom shadow
+                  const isDrop = sy === scale + 1 && sx >= 0 && sx <= scale;
+                  if (sy === scale + 1 && !isDrop) continue;
+                  blendPx(tx + sx, ty + sy, or, og, ob, isDrop ? alpha * 0.55 : alpha * 0.90);
+                }
+              }
+            } else {
+              let sr = r, sg = gr, sb = b;
+              if (shimmer > 0) {
+                const wave = Math.sin((px + gx * scale) * 0.14 - time * 5.2 + gy * 0.25);
+                if (wave > 0.72) {
+                  const boost = (wave - 0.72) * 3.5 * shimmer;
+                  sr = Math.min(255, sr + 70 * boost);
+                  sg = Math.min(255, sg + 60 * boost);
+                  sb = Math.min(255, sb + 40 * boost);
+                }
+              }
+              for (let sy = 0; sy < scale; sy++) {
+                for (let sx = 0; sx < scale; sx++) {
+                  blendPx(tx + sx, ty + sy, sr, sg, sb, alpha);
+                }
+              }
+            }
+          }
+        }
+        px += (gw + gap) * scale;
+      }
+    }
+  }
+
+  /* =========================================================================
+     5. STATIC SCENE BAKER (Sky, Moon, Mountains, Bridge, City, Seawall, Rooftop)
+  ========================================================================= */
+  function buildStaticScene() {
+    const rng = seeded(20261231);
+    const isNarrow = VW < 290;
+
+    // Responsive vertical landmarks keeping generous open sky AND cozy rooftop (with extra phone dock room)
+    const isPortrait = VH > VW * 1.1;
+    HORIZON_Y = Math.round(VH * (isPortrait ? 0.62 : isNarrow ? 0.61 : 0.635));
+    WATER_TOP = HORIZON_Y + 2;
+    const dockReserve = isNarrow ? 28 : 16;
+    ROOF_Y = VH - Math.round(clamp(VH * (isPortrait ? 0.145 : isNarrow ? 0.135 : 0.155), isNarrow ? 42 : 34, isPortrait ? 60 : 52));
+    if (ROOF_Y > VH - 36 - Math.round(dockReserve * 0.2)) ROOF_Y = VH - 38;
+    WATER_BOT = ROOF_Y - 10;
+
+    // Reset dynamic scene metadata
+    STARS = [];
+    CLOUDS = [];
+    WINDOWS = [];
+    BEACONS = [];
+    STREETLAMPS = [];
+    STRING_LIGHTS = [];
+    BUILDINGS = [];
+    BARGES = [];
+    TRAFFIC = [];
+    BOATS = [];
+    BUNTING = [];
+    POTTED = [];
+    POLES = [];
+
+    maskBuf.fill(0);
+
+    // 1. BAYER-DITHERED TWILIGHT-TO-MIDNIGHT SKY
+    const skyH = Math.max(1, HORIZON_Y);
+    for (let y = 0; y < VH; y++) {
+      const t = clamp(y / skyH, 0, 1);
+      const pos = t * (SKY_STOPS.length - 1);
+      const idx = Math.min(SKY_STOPS.length - 2, Math.floor(pos));
+      const frac = pos - idx;
+      const c0 = SKY_STOPS[idx];
+      const c1 = SKY_STOPS[idx + 1];
+      const by = (y & 3) << 2;
+      const row = y * VW;
+      for (let x = 0; x < VW; x++) {
+        const thresh = (BAYER4[by | (x & 3)] + 0.5) / 16;
+        const c = frac > thresh ? c1 : c0;
+        bgBuf[row + x] = packRGB(c[0], c[1], c[2]);
+      }
+    }
+
+    // 2. SUBTLE MILKY WAY / STARLIGHT BAND (diagonal ordered dither)
+    for (let y = 0; y < HORIZON_Y - 28; y++) {
+      const row = y * VW;
+      const by = (y & 3) << 2;
+      for (let x = 0; x < VW; x++) {
+        const d = Math.abs((x / VW) * 0.9 + (y / HORIZON_Y) * 0.7 - 0.78);
+        if (d < 0.22) {
+          const glow = (1 - d / 0.22) * 0.17;
+          const n = Math.sin(x * 0.11 + y * 0.17) * Math.cos(x * 0.07 - y * 0.13);
+          const f = glow * (0.65 + 0.35 * n);
+          if (f > (BAYER4[by | (x & 3)] + 0.5) / 16 * 0.45) {
+            const p = bgBuf[row + x];
+            const pr = IS_LE ? p & 255 : (p >> 24) & 255;
+            const pg = IS_LE ? (p >> 8) & 255 : (p >> 16) & 255;
+            const pb = IS_LE ? (p >> 16) & 255 : (p >> 8) & 255;
+            bgBuf[row + x] = packRGB(pr + 8, pg + 10, pb + 19);
+          }
+        }
+      }
+    }
+
+    // 3. STARS (stored separately for gentle twinkling)
+    const starCount = Math.round((VW * HORIZON_Y) / 420);
+    for (let i = 0; i < starCount; i++) {
+      const sx = Math.floor(rng() * VW);
+      const sy = Math.floor(Math.pow(rng(), 1.35) * (HORIZON_Y - 22));
+      const tier = rng() < 0.11 ? 2 : rng() < 0.42 ? 1 : 0;
+      const tintPick = rng();
+      const rgb = tintPick < 0.18 ? [255, 224, 178] : tintPick < 0.34 ? [182, 214, 255] : [245, 240, 226];
+      STARS.push({ x: sx, y: sy, tier, rgb, phase: rng() * Math.PI * 2, speed: 1.0 + rng() * 2.2 });
+    }
+
+    // 4. PIXEL MOON (rich craters + warm ivory crescent rim + dithered halo)
+    MOON_X = Math.round(VW * (isNarrow ? 0.19 : 0.17));
+    MOON_Y = Math.round(clamp(VH * (isNarrow ? 0.15 : 0.19), 34, 72));
+    MOON_R = isNarrow ? 10 : 14;
+    // soft static dithered moon halo
+    for (let y = MOON_Y - MOON_R * 2.8; y <= MOON_Y + MOON_R * 2.8; y++) {
+      const yy = Math.round(y);
+      if (yy < 0 || yy >= HORIZON_Y) continue;
+      const by = (yy & 3) << 2;
+      for (let x = MOON_X - MOON_R * 2.8; x <= MOON_X + MOON_R * 2.8; x++) {
+        const xx = Math.round(x);
+        if (xx < 0 || xx >= VW) continue;
+        const d = Math.hypot(xx - MOON_X, yy - MOON_Y);
+        if (d > MOON_R && d < MOON_R * 2.75) {
+          const f = Math.pow(1 - (d - MOON_R) / (MOON_R * 1.75), 2) * 0.38;
+          if (f > (BAYER4[by | (xx & 3)] + 0.5) / 16) {
+            const p = bgBuf[yy * VW + xx];
+            const pr = IS_LE ? p & 255 : (p >> 24) & 255;
+            const pg = IS_LE ? (p >> 8) & 255 : (p >> 16) & 255;
+            const pb = IS_LE ? (p >> 16) & 255 : (p >> 8) & 255;
+            bgBuf[yy * VW + xx] = packRGB(pr + 18, pg + 20, pb + 28);
+          }
+        }
+      }
+    }
+    // Moon disc (subtle waxing gibbous with crater shading)
+    for (let y = -MOON_R; y <= MOON_R; y++) {
+      for (let x = -MOON_R; x <= MOON_R; x++) {
+        const d2 = x * x + y * y;
+        if (d2 > MOON_R * MOON_R) continue;
+        const nx = x / MOON_R;
+        const ny = y / MOON_R;
+        // Shadow terminator for cozy crescent/gibbous depth
+        const shadowDist = Math.hypot(nx - 0.52, ny + 0.14);
+        let col;
+        if (shadowDist < 0.72) {
+          col = packRGB(205, 198, 178);
+        } else {
+          col = packRGB(255, 245, 218);
+        }
+        // Subtle pixel craters
+        const c1 = Math.hypot(nx + 0.25, ny + 0.15) < 0.22;
+        const c2 = Math.hypot(nx + 0.05, ny - 0.38) < 0.16;
+        const c3 = Math.hypot(nx + 0.42, ny - 0.28) < 0.12;
+        const c4 = Math.hypot(nx - 0.12, ny + 0.46) < 0.15;
+        if (c1 || c2 || c3 || c4) {
+          col = shadowDist < 0.72 ? packRGB(184, 178, 160) : packRGB(234, 222, 190);
+        }
+        if (d2 > (MOON_R - 1.2) * (MOON_R - 1.2) && nx < 0.25) {
+          col = packRGB(255, 250, 232); // crisp illuminated limb
+        }
+        setPx(bgBuf, MOON_X + x, MOON_Y + y, col);
+      }
+    }
+
+    // 5. DRIFTING LAYERED CLOUDS (animated per frame, seeded here)
+    const cloudCount = isNarrow ? 5 : 8;
+    for (let i = 0; i < cloudCount; i++) {
+      const layer = i % 2; // 0 = far/slow, 1 = mid
+      const cw = Math.round((isNarrow ? 34 : 52) + rng() * 34);
+      const ch = Math.round(7 + rng() * 7);
+      const puffs = [];
+      const np = 4 + Math.floor(rng() * 4);
+      for (let p = 0; p < np; p++) {
+        puffs.push({
+          ox: Math.round((p / (np - 1) - 0.5) * cw * 0.78),
+          oy: Math.round(-rng() * ch * 0.65),
+          r: Math.round(4 + rng() * (layer ? 7 : 5))
+        });
+      }
+      CLOUDS.push({
+        x: rng() * (VW + 100) - 50,
+        y: Math.round(HORIZON_Y * (layer ? 0.48 : 0.30) + rng() * HORIZON_Y * 0.22),
+        w: cw,
+        speed: (layer ? 2.4 : 1.1) + rng() * 0.9,
+        layer,
+        puffs
+      });
+    }
+
+    // 6. FAR COASTAL MOUNTAIN SILHOUETTES
+    const farMtnCol = packRGB(18, 25, 56);
+    const farMtnCol2 = packRGB(14, 20, 46);
+    for (let x = 0; x < VW; x++) {
+      const h1 = Math.sin(x * 0.017 + 0.6) * 14 + Math.sin(x * 0.043 + 1.9) * 6 + Math.cos(x * 0.09) * 2 + 18;
+      const top1 = HORIZON_Y - Math.round(h1);
+      for (let y = top1; y < HORIZON_Y; y++) {
+        if (y >= 0 && y < VH) {
+          bgBuf[y * VW + x] = farMtnCol;
+          maskBuf[y * VW + x] = 1;
+        }
+      }
+      const h2 = Math.sin(x * 0.025 + 3.4) * 9 + Math.cos(x * 0.062 + 0.4) * 4 + 10;
+      const top2 = HORIZON_Y - Math.round(h2);
+      for (let y = top2; y < HORIZON_Y; y++) {
+        if (y >= 0 && y < VH) {
+          bgBuf[y * VW + x] = farMtnCol2;
+          maskBuf[y * VW + x] = 1;
+        }
+      }
+    }
+
+    // 7. DISTANT SUSPENSION BRIDGE (left bay stretch)
+    BRIDGE = {
+      x1: 0,
+      x2: Math.round(VW * (isNarrow ? 0.48 : 0.42)),
+      yDeck: HORIZON_Y - 6
+    };
+    const bridgeCol = packRGB(20, 27, 58);
+    const bridgeLight = packRGB(36, 48, 92);
+    const t1 = Math.round(BRIDGE.x2 * 0.28);
+    const t2 = Math.round(BRIDGE.x2 * 0.72);
+    const tTop = BRIDGE.yDeck - (isNarrow ? 24 : 30);
+    // Towers with H-bracing
+    [t1, t2].forEach((tx) => {
+      fillRect(bgBuf, tx - 2, tTop, 2, HORIZON_Y - tTop, bridgeCol, maskBuf, 1);
+      fillRect(bgBuf, tx + 2, tTop, 2, HORIZON_Y - tTop, bridgeCol, maskBuf, 1);
+      fillRect(bgBuf, tx - 2, tTop + 6, 6, 2, bridgeCol, maskBuf, 1);
+      fillRect(bgBuf, tx - 2, tTop + 15, 6, 2, bridgeCol, maskBuf, 1);
+      fillRect(bgBuf, tx - 1, tTop - 2, 1, 2, bridgeLight, maskBuf, 1);
+      fillRect(bgBuf, tx + 2, tTop - 2, 1, 2, bridgeLight, maskBuf, 1);
+      BEACONS.push({ x: tx - 1, y: tTop - 3, phase: rng() * 6.28, col: [255, 92, 110] });
+      BEACONS.push({ x: tx + 2, y: tTop - 3, phase: rng() * 6.28 + 0.4, col: [255, 92, 110] });
+    });
+    // Catenary cables + vertical suspender wires
+    const cableCol = packRGB(46, 58, 102);
+    for (let x = BRIDGE.x1; x <= BRIDGE.x2; x++) {
+      let cy;
+      if (x < t1) {
+        const u = x / Math.max(1, t1);
+        cy = lerp(BRIDGE.yDeck, tTop + 1, u * u * 0.92 + u * 0.08);
+      } else if (x <= t2) {
+        const u = (x - t1) / Math.max(1, t2 - t1) * 2 - 1;
+        cy = lerp(BRIDGE.yDeck - 3, tTop + 2, u * u);
+      } else {
+        const u = (BRIDGE.x2 - x) / Math.max(1, BRIDGE.x2 - t2);
+        cy = lerp(BRIDGE.yDeck, tTop + 1, u * u * 0.92 + u * 0.08);
+      }
+      setPx(bgBuf, x, Math.round(cy), cableCol);
+      if (x % 5 === 0 && Math.round(cy) < BRIDGE.yDeck) {
+        for (let sy = Math.round(cy) + 1; sy < BRIDGE.yDeck; sy++) {
+          setPx(bgBuf, x, sy, packRGB(27, 36, 70));
+        }
+      }
+    }
+    // Bridge deck & warm lamps
+    fillRect(bgBuf, BRIDGE.x1, BRIDGE.yDeck, BRIDGE.x2 - BRIDGE.x1, 2, bridgeCol, maskBuf, 1);
+    for (let x = BRIDGE.x1 + 4; x < BRIDGE.x2 - 2; x += 6) {
+      setPx(bgBuf, x, BRIDGE.yDeck - 1, packRGB(255, 206, 128));
+    }
+    // Moving bridge traffic lights
+    for (let i = 0; i < (isNarrow ? 4 : 7); i++) {
+      TRAFFIC.push({
+        x: rng() * BRIDGE.x2,
+        dir: i % 2 === 0 ? 1 : -1,
+        speed: 8 + rng() * 9
+      });
+    }
+
+    // 8. DISTANT CITY LAYER (muted silhouette blocks behind main skyline)
+    const farCityCol = packRGB(15, 21, 48);
+    const farWinCols = [packRGB(108, 92, 74), packRGB(74, 88, 130), packRGB(142, 114, 78)];
+    let fx = Math.round(VW * (isNarrow ? 0.24 : 0.26));
+    const farEnd = Math.round(VW * 0.96);
+    while (fx < farEnd) {
+      const bw = 9 + Math.floor(rng() * 14);
+      const bh = 18 + Math.floor(rng() * (isNarrow ? 34 : 44));
+      const by = HORIZON_Y - bh;
+      fillRect(bgBuf, fx, by, bw, bh, farCityCol, maskBuf, 1);
+      if (rng() < 0.45) {
+        const sx = fx + Math.floor(bw / 2);
+        const sh = 5 + Math.floor(rng() * 9);
+        drawLinePx(bgBuf, sx, by - 1, sx, by - sh, farCityCol, maskBuf, 1);
+        if (sh > 8) BEACONS.push({ x: sx, y: by - sh - 1, phase: rng() * 6.28, col: [255, 92, 110] });
+      }
+      for (let wy = by + 3; wy < HORIZON_Y - 3; wy += 3) {
+        for (let wx = fx + 2; wx < fx + bw - 2; wx += 3) {
+          if (rng() < 0.22) {
+            setPx(bgBuf, wx, wy, farWinCols[Math.floor(rng() * farWinCols.length)]);
+          }
+        }
+      }
+      fx += bw + Math.floor(rng() * 3) - 1;
+    }
+
+    // 9. HARBOR FERRIS WHEEL (placed nicely on right-mid waterfront pier)
+    FERRIS = {
+      x: Math.round(VW * (isNarrow ? 0.80 : 0.78)),
+      y: HORIZON_Y - (isNarrow ? 21 : 25),
+      r: isNarrow ? 15 : 19
+    };
+
+    // 10. MAIN MIDGROUND SKYLINE (varied architectural silhouettes!)
+    const startX = Math.round(VW * (isNarrow ? 0.03 : 0.14));
+    const endX = Math.round(VW * (isNarrow ? 0.99 : 0.98));
+    // Palette ramps for buildings (dark cool indigo-plum with slightly warmer front faces)
+    const bldgPalette = [
+      { body: packRGB(20, 24, 52), side: packRGB(13, 16, 36), edge: packRGB(40, 50, 88) },
+      { body: packRGB(24, 24, 50), side: packRGB(15, 15, 34), edge: packRGB(48, 48, 86) },
+      { body: packRGB(19, 28, 56), side: packRGB(12, 18, 38), edge: packRGB(38, 56, 94) },
+      { body: packRGB(29, 24, 48), side: packRGB(18, 15, 32), edge: packRGB(56, 46, 80) }
+    ];
+    const winWarm = [
+      [255, 224, 152],
+      [255, 194, 108],
+      [255, 168, 102],
+      [246, 232, 196]
+    ];
+    const winCool = [
+      [142, 206, 244],
+      [168, 242, 224],
+      [196, 178, 242]
+    ];
+
+    // Guarantee a handsome landmark stepped Art Deco spire slightly right-of-center
+    const heroX = Math.round(VW * (isNarrow ? 0.56 : 0.56));
+    const specs = [];
+    let bx = startX;
+    while (bx < endX) {
+      // leave a little breathing room right behind the Ferris wheel!
+      if (Math.abs(bx + 8 - FERRIS.x) < (isNarrow ? 15 : 22)) {
+        bx += isNarrow ? 18 : 26;
+        continue;
+      }
+      const nearHero = Math.abs(bx - heroX) < 16;
+      const bw = nearHero ? (isNarrow ? 22 : 28) : (12 + Math.floor(rng() * (isNarrow ? 14 : 20)));
+      const distCenter = Math.abs((bx + bw * 0.5) / VW - 0.54);
+      const maxH = isNarrow ? Math.round(VH * 0.19) : Math.min(62, Math.round(VH * 0.25));
+      const bh = nearHero
+        ? Math.min(isNarrow ? 54 : 58, Math.round(VH * 0.24))
+        : Math.round(clamp(maxH * (1.02 - distCenter * 1.1) * (0.55 + rng() * 0.5), 18, maxH - 6));
+      const style = nearHero ? 'artdeco' : ['flat', 'stepped', 'dome', 'gable', 'watertower'][Math.floor(rng() * 5)];
+      specs.push({ x: bx, w: bw, h: bh, style, pal: bldgPalette[Math.floor(rng() * bldgPalette.length)] });
+      bx += bw + Math.floor(rng() * 4) + 1;
+    }
+
+    specs.forEach((b) => {
+      const top = HORIZON_Y - b.h;
+      const shadeW = Math.max(2, Math.floor(b.w * 0.24));
+      BUILDINGS.push({ x: b.x, y: top, w: b.w, h: b.h });
+
+      // Main body + shaded left side for 3D architectural relief
+      fillRect(bgBuf, b.x, top, b.w, b.h, b.pal.body, maskBuf, 2);
+      fillRect(bgBuf, b.x, top, shadeW, b.h, b.pal.side, maskBuf, 2);
+      // Crisp top parapet highlight line
+      fillRect(bgBuf, b.x, top, b.w, 1, b.pal.edge, maskBuf, 2);
+
+      // Architectural crowns
+      if (b.style === 'artdeco') {
+        const w1 = Math.round(b.w * 0.72), x1 = b.x + Math.round((b.w - w1) / 2);
+        const w2 = Math.round(b.w * 0.44), x2 = b.x + Math.round((b.w - w2) / 2);
+        fillRect(bgBuf, x1, top - 7, w1, 7, b.pal.body, maskBuf, 2);
+        fillRect(bgBuf, x1, top - 7, w1, 1, packRGB(255, 206, 128), maskBuf, 2);
+        fillRect(bgBuf, x2, top - 13, w2, 6, b.pal.body, maskBuf, 2);
+        fillRect(bgBuf, x2, top - 13, w2, 1, packRGB(255, 224, 152), maskBuf, 2);
+        // Spire (proportioned to always leave generous open sky beneath title!)
+        const sx = b.x + Math.floor(b.w / 2);
+        drawLinePx(bgBuf, sx, top - 14, sx, top - 23, packRGB(64, 78, 122), maskBuf, 2);
+        fillRect(bgBuf, sx - 1, top - 18, 3, 2, packRGB(255, 210, 122), maskBuf, 2);
+        BEACONS.push({ x: sx, y: top - 24, phase: 0.2, col: [255, 216, 130] });
+        // Clock / medallion face near top tier
+        const cy = top + 7;
+        fillCircle(bgBuf, sx, cy, 4, packRGB(255, 232, 178), maskBuf, 2);
+        fillCircle(bgBuf, sx, cy, 3, packRGB(255, 246, 218), maskBuf, 2);
+        setPx(bgBuf, sx, cy, packRGB(40, 28, 36));
+        setPx(bgBuf, sx, cy - 2, packRGB(40, 28, 36));
+        setPx(bgBuf, sx + 1, cy - 1, packRGB(40, 28, 36));
+      } else if (b.style === 'stepped') {
+        const sw = Math.max(6, Math.round(b.w * 0.58));
+        const sx = b.x + Math.round((b.w - sw) / 2);
+        fillRect(bgBuf, sx, top - 5, sw, 5, b.pal.body, maskBuf, 2);
+        fillRect(bgBuf, sx, top - 5, sw, 1, b.pal.edge, maskBuf, 2);
+        if (rng() < 0.7) {
+          const ax = sx + Math.floor(sw / 2);
+          drawLinePx(bgBuf, ax, top - 6, ax, top - 14, packRGB(42, 52, 90), maskBuf, 2);
+          BEACONS.push({ x: ax, y: top - 15, phase: rng() * 6.28, col: [255, 92, 110] });
+        }
+      } else if (b.style === 'dome') {
+        const dr = Math.max(4, Math.floor(b.w * 0.4));
+        const cx = b.x + Math.floor(b.w / 2);
+        fillCircle(bgBuf, cx, top, dr, b.pal.body, maskBuf, 2);
+        fillRect(bgBuf, b.x, top, b.w, b.h, b.pal.body, maskBuf, 2);
+        fillRect(bgBuf, b.x, top, shadeW, b.h, b.pal.side, maskBuf, 2);
+        setPx(bgBuf, cx, top - dr - 1, packRGB(255, 206, 128));
+        setPx(bgBuf, cx, top - dr - 2, packRGB(255, 206, 128));
+      } else if (b.style === 'watertower' && b.w >= 14) {
+        const tx = b.x + Math.floor(b.w * 0.58);
+        drawLinePx(bgBuf, tx - 2, top - 1, tx - 2, top - 4, packRGB(34, 30, 48), maskBuf, 2);
+        drawLinePx(bgBuf, tx + 2, top - 1, tx + 2, top - 4, packRGB(34, 30, 48), maskBuf, 2);
+        fillRect(bgBuf, tx - 3, top - 9, 7, 5, packRGB(46, 36, 52), maskBuf, 2);
+        drawLinePx(bgBuf, tx - 4, top - 9, tx, top - 12, packRGB(34, 28, 44), maskBuf, 2);
+        drawLinePx(bgBuf, tx, top - 12, tx + 4, top - 9, packRGB(34, 28, 44), maskBuf, 2);
+      } else if (b.style === 'gable') {
+        const mid = b.x + Math.floor(b.w / 2);
+        for (let gy = 0; gy < 5; gy++) {
+          const span = Math.max(1, Math.round(b.w * (1 - gy / 5)));
+          fillRect(bgBuf, mid - Math.floor(span / 2), top - gy, span, 1, b.pal.body, maskBuf, 2);
+        }
+      } else {
+        // Rooftop AC unit & tiny antenna
+        fillRect(bgBuf, b.x + 3, top - 3, 4, 3, b.pal.side, maskBuf, 2);
+        if (rng() < 0.5) {
+          const ax = b.x + b.w - 4;
+          drawLinePx(bgBuf, ax, top - 1, ax, top - 9, packRGB(44, 54, 92), maskBuf, 2);
+          BEACONS.push({ x: ax, y: top - 10, phase: rng() * 6.28, col: [255, 92, 110] });
+        }
+      }
+
+      // Cozy window grids (some animated to gently flicker like people celebrating!)
+      const wyStart = top + (b.style === 'artdeco' ? 14 : 4);
+      const stepY = rng() < 0.45 ? 4 : 5;
+      const stepX = b.w > 20 ? 4 : 3;
+      const winW = stepX >= 4 ? 2 : 1;
+      for (let wy = wyStart; wy < HORIZON_Y - 5; wy += stepY) {
+        const wholeFloor = rng() < 0.08;
+        for (let wx = b.x + shadeW + 1; wx < b.x + b.w - 2; wx += stepX) {
+          const litChance = wholeFloor ? 0.78 : (b.style === 'artdeco' ? 0.44 : 0.34);
+          if (rng() < litChance) {
+            const isCool = rng() < 0.17;
+            const c = isCool
+              ? winCool[Math.floor(rng() * winCool.length)]
+              : winWarm[Math.floor(rng() * winWarm.length)];
+            const dim = 0.65 + rng() * 0.35;
+            const rgb = [Math.round(c[0] * dim), Math.round(c[1] * dim), Math.round(c[2] * dim)];
+            const packed = packRGB(rgb[0], rgb[1], rgb[2]);
+            fillRect(bgBuf, wx, wy, winW, 2, packed);
+            if (rng() < 0.09) {
+              WINDOWS.push({ x: wx, y: wy, w: winW, h: 2, rgb, phase: rng() * 100, rate: 0.25 + rng() * 0.55 });
+            }
+          } else if (rng() < 0.45) {
+            // Subtle dark glass pane
+            fillRect(bgBuf, wx, wy, winW, 2, packRGB(12, 16, 36));
+          }
+        }
+      }
+    });
+
+    // 11. HARBOR SEAWALL PROMENADE & WARM STREETLAMPS
+    fillRect(bgBuf, 0, HORIZON_Y - 1, VW, 3, packRGB(20, 22, 42), maskBuf, 2);
+    fillRect(bgBuf, 0, HORIZON_Y, VW, 1, packRGB(46, 48, 76), maskBuf, 2);
+    for (let lx = 6; lx < VW - 4; lx += isNarrow ? 15 : 18) {
+      const lampCol = rng() < 0.15 ? [146, 232, 226] : [255, 206, 120];
+      STREETLAMPS.push({ x: lx, y: HORIZON_Y - 2, rgb: lampCol });
+      setPx(bgBuf, lx, HORIZON_Y - 1, packRGB(34, 36, 56));
+      setPx(bgBuf, lx, HORIZON_Y - 2, packRGB(lampCol[0], lampCol[1], lampCol[2]));
+    }
+
+    // 12. BASE HARBOR WATER (animated mirror reflections drawn each frame over maskBuf===3)
+    for (let y = WATER_TOP; y < WATER_BOT; y++) {
+      const t = (y - WATER_TOP) / Math.max(1, WATER_BOT - WATER_TOP);
+      const r = Math.round(lerp(14, 7, t));
+      const g = Math.round(lerp(22, 10, t));
+      const b = Math.round(lerp(52, 28, t));
+      const row = y * VW;
+      for (let x = 0; x < VW; x++) {
+        bgBuf[row + x] = packRGB(r, g, b);
+        maskBuf[row + x] = 3;
+      }
+    }
+
+    // Tiny moored celebration barges (rockets launch visibly from these!)
+    const bargeFracs = isNarrow ? [0.22, 0.50, 0.78] : [0.24, 0.43, 0.62, 0.82];
+    bargeFracs.forEach((f) => {
+      BARGES.push({
+        x: Math.round(VW * f),
+        y: Math.round(WATER_TOP + 6)
+      });
+    });
+
+    // Gently gliding harbor ferry boats
+    const boatCount = isNarrow ? 1 : 2;
+    for (let i = 0; i < boatCount; i++) {
+      BOATS.push({
+        x: Math.round(VW * (0.28 + i * 0.42)),
+        y: Math.round(WATER_TOP + 13 + i * 9),
+        dir: i % 2 === 0 ? 1 : -1,
+        speed: 4.5 + i * 2.2
+      });
+    }
+
+    // 13. FOREGROUND COZY ROOFTOP TERRACE
+    buildRooftop(rng, isNarrow);
+  }
+
+  function buildRooftop(rng, isNarrow) {
+    // Low foreground silhouette buildings flanking far left/right corners for parallax framing
+    const brickDark = packRGB(30, 22, 36);
+    const brickMid = packRGB(44, 31, 46);
+    const brickLit = packRGB(58, 40, 56);
+    const copingTop = packRGB(84, 62, 74);
+    const copingMid = packRGB(62, 45, 58);
+
+    // Subtle dark drop shadow along the top edge of water below parapet
+    fillRect(bgBuf, 0, WATER_BOT, VW, VH - WATER_BOT, packRGB(18, 13, 26), maskBuf, 4);
+
+    // Parapet wall top ledge (with crisp rim maskBuf===5 for real-time firework lighting!)
+    const ledgeY = ROOF_Y - 10;
+    fillRect(bgBuf, 0, ledgeY, VW, 3, copingMid, maskBuf, 4);
+    fillRect(bgBuf, 0, ledgeY, VW, 1, copingTop, maskBuf, 5);
+    fillRect(bgBuf, 0, ledgeY + 3, VW, VH - (ledgeY + 3), brickDark, maskBuf, 4);
+
+    // Hand-placed staggered brick texture across the parapet wall
+    for (let y = ledgeY + 4; y < VH; y += 4) {
+      const offset = ((y / 4) | 0) % 2 === 0 ? 0 : 4;
+      for (let x = -4; x < VW; x += 8) {
+        const shade = rng();
+        const col = shade < 0.25 ? brickLit : shade < 0.65 ? brickMid : brickDark;
+        fillRect(bgBuf, x + offset, y, 7, 3, col, maskBuf, 4);
+      }
+    }
+
+    // Raised brick pillar on far right (stored as metadata & drawn AFTER water reflections!)
+    const pillarX = Math.round(VW * (isNarrow ? 0.84 : 0.82));
+    const pillarY = ledgeY - 8;
+    const pillarW = isNarrow ? 16 : 20;
+    CAT_POST = { x: pillarX + Math.floor(pillarW / 2), y: pillarY - 1, px: pillarX, py: pillarY, pw: pillarW };
+    CAT = { x: CAT_POST.x, y: CAT_POST.y, perkTimer: 0, blinkTimer: 2.2 };
+
+    // Left corner brick chimney geometry (drawn in foreground pass so water never clips it!)
+    const chimW = isNarrow ? 18 : 30;
+    const chimY = ledgeY - 18;
+    BUILDINGS.chimney = { w: chimW, y: chimY, ledgeY };
+
+    // String-light wooden poles spanning left & right edges (drawn in foreground pass!)
+    POLES = [
+      { x: isNarrow ? 8 : Math.round(VW * 0.04),  yTop: ledgeY - (isNarrow ? 34 : 42), yBot: ledgeY },
+      { x: isNarrow ? Math.round(VW * 0.34) : Math.round(VW * 0.27), yTop: ledgeY - (isNarrow ? 22 : 28), yBot: ledgeY },
+      { x: isNarrow ? Math.round(VW * 0.66) : Math.round(VW * 0.73), yTop: ledgeY - (isNarrow ? 22 : 28), yBot: ledgeY },
+      { x: isNarrow ? VW - 8 : Math.round(VW * 0.96), yTop: ledgeY - (isNarrow ? 34 : 42), yBot: ledgeY }
+    ];
+
+    // Overhead festoon light bulb positions (catenary arcs flanking left & right rooftop!)
+    const bulbPalette = [
+      [255, 212, 128], // warm amber
+      [255, 178, 120], // peach
+      [255, 240, 198], // cream
+      [255, 152, 134]  // soft coral
+    ];
+    const spans = [
+      [POLES[0], POLES[1], isNarrow ? 6 : 8, 9],
+      [POLES[2], POLES[3], isNarrow ? 6 : 8, 9]
+    ];
+    spans.forEach(([a, b, count, sag]) => {
+      for (let i = 1; i <= count; i++) {
+        const u = i / (count + 1);
+        const bx = lerp(a.x, b.x, u);
+        const by = lerp(a.yTop, b.yTop, u) + Math.sin(u * Math.PI) * sag;
+        STRING_LIGHTS.push({
+          ax: bx, ay: by, sag, u,
+          rgb: bulbPalette[(i + Math.floor(a.x)) % bulbPalette.length],
+          phase: rng() * Math.PI * 2
+        });
+      }
+      // Subtle festive bunting triangles below the middle of the outer spans
+      const buntingCols = [[255, 107, 129], [255, 190, 98], [99, 242, 200], [255, 243, 214]];
+      for (let i = 0; i < (isNarrow ? 5 : 7); i++) {
+        const u = (i + 0.5) / (isNarrow ? 5 : 7);
+        BUNTING.push({
+          x: Math.round(lerp(a.x, b.x, u)),
+          y: Math.round(lerp(a.yTop, b.yTop, u) + Math.sin(u * Math.PI) * sag + 3),
+          rgb: buntingCols[i % buntingCols.length],
+          phase: i * 0.7
+        });
+      }
+    });
+
+    // Potted rooftop plants (drawn dynamically so leaves gently sway)
+    POTTED = [
+      { x: isNarrow ? 26 : Math.round(VW * 0.14), y: ledgeY },
+      { x: isNarrow ? VW - 38 : Math.round(VW * 0.89), y: ledgeY }
+    ];
+
+    // Wooden firework crate metadata (drawn in foreground pass so water never clips rockets!)
+    ROOF_CRATE = {
+      x: isNarrow ? Math.round(VW * 0.71) : Math.round(VW * 0.69),
+      y: ledgeY - 8
+    };
+
+    // Cozy rooftop friends watching the show!
+    const mid = Math.round(VW * 0.44);
+    if (isNarrow) {
+      CHARACTERS = [
+        { type: 'sparkler', x: mid - 26, y: ledgeY, scarf: [255, 107, 129], coat: [42, 48, 84], hat: [255, 190, 98], phase: 0.4 },
+        { type: 'sitting',  x: mid - 2,  y: ledgeY, scarf: [99, 242, 200],  coat: [68, 42, 72], hat: null, phase: 1.5 },
+        { type: 'mug',      x: mid + 20, y: ledgeY, scarf: [255, 190, 98],  coat: [46, 62, 80], hat: [224, 108, 130], phase: 2.8 }
+      ];
+    } else {
+      CHARACTERS = [
+        { type: 'sparkler', x: mid - 46, y: ledgeY, scarf: [255, 107, 129], coat: [42, 48, 84], hat: [255, 190, 98], phase: 0.2 },
+        { type: 'sitting',  x: mid - 20, y: ledgeY, scarf: [99, 242, 200],  coat: [68, 42, 72], hat: null, phase: 1.4 },
+        { type: 'sitting2', x: mid + 4,  y: ledgeY, scarf: [255, 208, 128], coat: [48, 60, 88], hat: [132, 168, 224], phase: 2.2 },
+        { type: 'mug',      x: mid + 32, y: ledgeY, scarf: [212, 138, 255], coat: [54, 40, 68], hat: [255, 126, 138], phase: 3.1 }
+      ];
+    }
+  }
+
+  /* =========================================================================
+     6. PYROTECHNICS ENGINE (8 Distinct Authentic Shell Types + Text Bursts!)
+  ========================================================================= */
+  function pickPalette() {
+    return FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+  }
+
+  function launchRocket(targetX, targetY, opts = {}) {
+    const startX = opts.fromX !== undefined
+      ? opts.fromX
+      : BARGES[Math.floor(Math.random() * BARGES.length)].x + (Math.random() * 8 - 4);
+    const startY = opts.fromY !== undefined ? opts.fromY : WATER_TOP + 2;
+    const gravity = 82;
+    const flightTime = opts.flightTime || clamp(0.68 + (startY - targetY) * 0.0036 + Math.random() * 0.14, 0.62, 1.35);
+    const vx = (targetX - startX) / flightTime;
+    const vy = (targetY - startY - 0.5 * gravity * flightTime * flightTime) / flightTime;
+    const pal = opts.palette || pickPalette();
+    const types = ['peony', 'chrysanthemum', 'willow', 'ring', 'crossette', 'palm', 'heart', 'star'];
+    const type = opts.type || types[Math.floor(Math.random() * (Math.random() < 0.18 ? types.length : 6))];
+    const power = opts.power || (type === 'willow' ? 1.15 : type === 'palm' ? 1.2 : 0.85 + Math.random() * 0.35);
+
+    rockets.push({
+      x: startX, y: startY, vx, vy, g: gravity,
+      t: 0, fuse: flightTime,
+      pal, type, power,
+      text: opts.text || null,
+      trailTimer: 0
+    });
+    if (!opts.silent) {
+      const pan = (startX / VW) * 2 - 1;
+      Sound.playLaunch(pan, type === 'star' || type === 'heart');
+    }
+  }
+
+  function spawnParticle(p) {
+    if (particles.length > 2600) return;
+    particles.push(p);
+  }
+
+  function spawnSmoke(x, y, r, rgb) {
+    if (smoke.length > 52) return;
+    smoke.push({
+      x, y,
+      vx: 2.2 + Math.random() * 2.5,
+      vy: -1.8 - Math.random() * 2.2,
+      r,
+      rgb,
+      life: 0,
+      maxLife: 2.8 + Math.random() * 2.4
+    });
+  }
+
+  function explodeTextShell(cx, cy, text, pal) {
+    const scale = VW < 280 ? 2 : 3;
+    const str = String(text).toUpperCase();
+    const totalW = measureText7(str, scale, 1);
+    const sx = cx - totalW / 2;
+    const sy = cy - 4.5 * scale;
+    let px = sx;
+    for (let i = 0; i < str.length; i++) {
+      const g = FONT7[str[i]] || FONT7[' '];
+      const gw = g[0].length;
+      for (let gy = 0; gy < 9; gy++) {
+        for (let gx = 0; gx < gw; gx++) {
+          if (g[gy][gx] !== '#') continue;
+          const tx = px + gx * scale;
+          const ty = sy + gy * scale;
+          spawnParticle({
+            x: tx, y: ty,
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: (Math.random() - 0.5) * 3.5 - 2,
+            g: 10, drag: 0.92,
+            life: 0, maxLife: 2.25 + Math.random() * 0.55,
+            pal, trail: [], trailLen: 2, twinkle: true, size: 1
+          });
+        }
+      }
+      px += (gw + 1) * scale;
+    }
+    glows.push({ x: cx, y: cy, r: Math.max(58, totalW * 0.8), rgb: pal.hi, strength: 0.52, life: 0, maxLife: 1.1 });
+    Sound.playBoom(1.25, (cx / VW) * 2 - 1);
+    setTimeout(() => Sound.playCrackle((cx / VW) * 2 - 1, 7), 420);
+  }
+
+  function explodeRocket(r) {
+    const pan = (r.x / VW) * 2 - 1;
+    const pal = r.pal;
+    const pal2 = FW_PALETTES[(FW_PALETTES.indexOf(pal) + 2 + Math.floor(Math.random() * 3)) % FW_PALETTES.length];
+    const pwr = r.power;
+
+    if (r.type === 'text' && r.text) {
+      explodeTextShell(r.x, r.y, r.text, pal);
+      if (!reducedMotion) shake.power = Math.max(shake.power, 1.5);
+      CAT.perkTimer = 2.4;
+      return;
+    }
+
+    // Immediate bloom light & smoke puff
+    glows.push({ x: r.x, y: r.y, r: 38 * pwr, rgb: pal.hi, strength: 0.42, life: 0, maxLife: 0.58 });
+    spawnSmoke(r.x, r.y, 12 + Math.random() * 6, pal.mid);
+    if (!reducedMotion && pwr > 1.05) {
+      shake.power = Math.max(shake.power, clamp((pwr - 0.9) * 2.1, 0.5, 1.8));
+      screenFlash.r = Math.max(screenFlash.r, pal.hi[0] * 0.14);
+      screenFlash.g = Math.max(screenFlash.g, pal.hi[1] * 0.14);
+      screenFlash.b = Math.max(screenFlash.b, pal.hi[2] * 0.14);
+      screenFlash.a = Math.max(screenFlash.a, 0.14 * pwr);
+    }
+    CAT.perkTimer = Math.max(CAT.perkTimer, 1.8);
+    Sound.playBoom(pwr, pan);
+
+    if (r.type === 'peony') {
+      const count = Math.round(56 * pwr);
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+        const ringSpd = (i % 3 === 0 ? 0.55 : 0.9 + Math.random() * 0.25) * 58 * pwr;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: Math.cos(ang) * ringSpd,
+          vy: Math.sin(ang) * ringSpd,
+          g: 30, drag: 0.952,
+          life: 0, maxLife: 1.05 + Math.random() * 0.45,
+          pal: i % 3 === 0 ? pal2 : pal,
+          trail: [], trailLen: 3, twinkle: Math.random() < 0.35
+        });
+      }
+    } else if (r.type === 'chrysanthemum') {
+      const count = Math.round(48 * pwr);
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.08;
+        const spd = (0.78 + Math.random() * 0.26) * 70 * pwr;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          g: 38, drag: 0.958,
+          life: 0, maxLife: 1.35 + Math.random() * 0.4,
+          pal, trail: [], trailLen: 7, twinkle: false
+        });
+      }
+    } else if (r.type === 'willow') {
+      const gold = FW_PALETTES[0];
+      const count = Math.round(52 * pwr);
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = (0.28 + Math.random() * 0.72) * 50 * pwr;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 12,
+          g: 34, drag: 0.945,
+          life: 0, maxLife: 2.35 + Math.random() * 0.95,
+          pal: Math.random() < 0.85 ? gold : pal,
+          trail: [], trailLen: 10, twinkle: true
+        });
+      }
+    } else if (r.type === 'ring') {
+      const tilt = (Math.random() - 0.5) * 0.65;
+      const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2;
+        const lx = Math.cos(ang) * 56 * pwr;
+        const ly = Math.sin(ang) * 20 * pwr;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: lx * cosT - ly * sinT,
+          vy: lx * sinT + ly * cosT,
+          g: 22, drag: 0.955,
+          life: 0, maxLife: 1.25 + Math.random() * 0.3,
+          pal, trail: [], trailLen: 4, twinkle: true
+        });
+      }
+      // Inner contrast core
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: Math.cos(ang) * 22 * pwr,
+          vy: Math.sin(ang) * 22 * pwr,
+          g: 24, drag: 0.95,
+          life: 0, maxLife: 0.9 + Math.random() * 0.25,
+          pal: pal2, trail: [], trailLen: 3, twinkle: false
+        });
+      }
+    } else if (r.type === 'crossette') {
+      const count = 8 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.2;
+        const spd = (52 + Math.random() * 14) * pwr;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          g: 36, drag: 0.96,
+          life: 0, maxLife: 0.56 + Math.random() * 0.14,
+          pal, trail: [], trailLen: 5,
+          splitOnDeath: true, splitPal: pal2, size: 2
+        });
+      }
+    } else if (r.type === 'palm') {
+      const arms = 7 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < arms; i++) {
+        const ang = (i / arms) * Math.PI * 2 + Math.random() * 0.2;
+        const spd = (58 + Math.random() * 16) * pwr;
+        for (let k = 0; k < 4; k++) {
+          spawnParticle({
+            x: r.x, y: r.y,
+            vx: Math.cos(ang) * spd * (0.6 + k * 0.14),
+            vy: Math.sin(ang) * spd * (0.6 + k * 0.14) - 8,
+            g: 42, drag: 0.955,
+            life: 0, maxLife: 1.2 + k * 0.1,
+            pal: FW_PALETTES[0],
+            trail: [], trailLen: 8,
+            crackleOnDeath: k === 3
+          });
+        }
+      }
+      setTimeout(() => Sound.playCrackle(pan, 6), 720);
+    } else if (r.type === 'heart') {
+      const count = 38;
+      for (let i = 0; i < count; i++) {
+        const t = (i / count) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: hx * 2.55 * pwr,
+          vy: hy * 2.55 * pwr,
+          g: 16, drag: 0.945,
+          life: 0, maxLife: 1.55 + Math.random() * 0.25,
+          pal: FW_PALETTES[1], // warm rosewater heart!
+          trail: [], trailLen: 4, twinkle: true
+        });
+      }
+    } else if (r.type === 'star') {
+      const count = 40;
+      for (let i = 0; i < count; i++) {
+        const t = (i / count) * Math.PI * 2;
+        const spoke = ((i % 8) < 4 ? ((i % 4) / 4) : (1 - ((i % 4) / 4)));
+        const rad = lerp(24, 58, spoke) * pwr;
+        spawnParticle({
+          x: r.x, y: r.y,
+          vx: Math.cos(t - Math.PI / 2) * rad,
+          vy: Math.sin(t - Math.PI / 2) * rad,
+          g: 18, drag: 0.948,
+          life: 0, maxLife: 1.38 + Math.random() * 0.3,
+          pal: FW_PALETTES[0],
+          trail: [], trailLen: 4, twinkle: true
+        });
+      }
+    }
+  }
+
+  function spawnSkyLantern(customX) {
+    lanterns.push({
+      x: customX !== undefined ? customX : (VW * (0.14 + Math.random() * 0.72)),
+      y: HORIZON_Y - 1,
+      vx: 3.2 + Math.random() * 3.0,
+      vy: -(6.8 + Math.random() * 4.5),
+      phase: Math.random() * Math.PI * 2,
+      scale: Math.random() < 0.35 ? 1 : 0, // 0 = distant small, 1 = closer warm lantern
+      life: 0,
+      maxLife: 28 + Math.random() * 12
+    });
+  }
+
+  function triggerRooftopFountain(dur = 4.2) {
+    fountains.push({
+      x: ROOF_CRATE.x + 6,
+      y: ROOF_CRATE.y - 2,
+      life: 0,
+      maxLife: dur
+    });
+    Sound.playCrackle(0.45, 9);
+  }
+
+  /* =========================================================================
+     7. SHOW CHOREOGRAPHY (Countdown -> Final 10 -> Grand Finale -> Celebration)
+  ========================================================================= */
+  function startCountdown(seconds = 10) {
+    mode = 'final10';
+    countdownDuration = seconds;
+    fakeCountdownStart = time;
+    lastFinalSec = -1;
+    finaleElapsed = 0;
+    finaleTextTriggered = false;
+    Sound.playChime(60, 0.08, 0.8, 0);
+  }
+
+  function startMidnightFinale() {
+    startCountdown(10);
+  }
+
+  function launchFinaleWave(step) {
+    const cx = VW * 0.5;
+    if (step === 0) {
+      // Opening fan volley + rooftop fountains + lanterns!
+      triggerRooftopFountain(5.5);
+      for (let i = 0; i < 4; i++) {
+        spawnSkyLantern(VW * (0.18 + i * 0.21) + (Math.random() * 10 - 5));
+      }
+      const cols = [0, 1, 2, 3, 4];
+      cols.forEach((k) => {
+        const tx = VW * (0.16 + k * 0.17);
+        const ty = VH * (0.24 + (k % 2) * 0.08);
+        setTimeout(() => launchRocket(tx, ty, { type: 'chrysanthemum', power: 1.15, palette: FW_PALETTES[k % FW_PALETTES.length] }), k * 110);
+      });
+    } else if (step === 1) {
+      // Giant dot-matrix "2027" text burst positioned in open sky (clears phone notch AND banner!)
+      const isPortrait = VH > VW * 1.1;
+      launchRocket(cx, VH * (isPortrait ? 0.36 : 0.25), {
+        fromX: cx, type: 'text', text: String(TARGET_YEAR),
+        palette: FW_PALETTES[0], power: 1.3, flightTime: 0.72
+      });
+    } else if (step === 2) {
+      // Symmetrical twin willows framing the skyline
+      launchRocket(VW * 0.24, VH * 0.27, { type: 'willow', palette: FW_PALETTES[0], power: 1.3 });
+      launchRocket(VW * 0.76, VH * 0.27, { type: 'willow', palette: FW_PALETTES[0], power: 1.3 });
+    } else if (step === 3) {
+      // Hearts + Crossettes + Stars!
+      launchRocket(VW * 0.34, VH * 0.24, { type: 'heart', power: 1.1 });
+      launchRocket(VW * 0.66, VH * 0.24, { type: 'star', power: 1.1 });
+      setTimeout(() => launchRocket(VW * 0.5, VH * 0.30, { type: 'crossette', palette: FW_PALETTES[3], power: 1.25 }), 380);
+    } else if (step === 4) {
+      // Brocade palms + rapid crescendo!
+      triggerRooftopFountain(4.0);
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          launchRocket(
+            VW * (0.12 + i * 0.15) + (Math.random() * 14 - 7),
+            VH * (0.20 + Math.random() * 0.20),
+            { type: i % 2 === 0 ? 'palm' : 'peony', power: 1.2 + Math.random() * 0.2 }
+          );
+        }, i * 165);
+      }
+    }
+  }
+
+  /* =========================================================================
+     8. SIMULATION UPDATE
+  ========================================================================= */
+  let finaleWavesFired = [false, false, false, false, false];
+
+  function update(dt) {
+    time += dt;
+
+    // Auto-transition at genuine local midnight!
+    const realMs = getRealMsToNewYear();
+    if (mode === 'countdown' && realMs <= 10000 && realMs > 0) {
+      mode = 'final10';
+      fakeCountdownStart = null;
+      lastFinalSec = -1;
+    } else if (mode === 'countdown' && realMs <= 0 && !midnightAutoPlayed) {
+      midnightAutoPlayed = true;
+      mode = 'finale';
+      finaleElapsed = 0;
+      finaleWavesFired = [false, false, false, false, false];
+      Sound.playAuldLangSyne();
+    }
+
+    if (mode === 'final10') {
+      const secsLeft = fakeCountdownStart !== null
+        ? Math.ceil(countdownDuration - (time - fakeCountdownStart))
+        : Math.ceil(realMs / 1000);
+      if (secsLeft <= 0) {
+        mode = 'finale';
+        finaleElapsed = 0;
+        finaleWavesFired = [true, false, false, false, false];
+        Sound.playCountdownTick(0);
+        setTimeout(() => Sound.playAuldLangSyne(), 650);
+        screenFlash = { r: 255, g: 242, b: 208, a: reducedMotion ? 0.22 : 0.62 };
+        if (!reducedMotion) shake.power = 2.2;
+        showLovePopup();
+        // Immediate massive zero-second explosion volley!
+        launchFinaleWave(0);
+        launchRocket(VW * 0.22, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.25, flightTime: 0.42 });
+        launchRocket(VW * 0.78, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.25, flightTime: 0.44 });
+        launchRocket(VW * 0.50, VH * 0.24, { type: 'palm', palette: FW_PALETTES[0], power: 1.35, flightTime: 0.38 });
+        // Also detonate 3 instant sky bursts right on frame 0 so the explosion is unmistakable!
+        explodeRocket({ x: VW * 0.32, y: VH * 0.27, pal: FW_PALETTES[0], type: 'chrysanthemum', power: 1.2 });
+        explodeRocket({ x: VW * 0.68, y: VH * 0.25, pal: FW_PALETTES[1], type: 'peony', power: 1.18 });
+        explodeRocket({ x: VW * 0.50, y: VH * 0.30, pal: FW_PALETTES[2], type: 'star', power: 1.15 });
+      } else if (secsLeft !== lastFinalSec && secsLeft <= countdownDuration) {
+        lastFinalSec = secsLeft;
+        Sound.playCountdownTick(secsLeft);
+        // Exciting anticipation rockets rising during the countdown!
+        const cx = VW * (0.20 + Math.random() * 0.60);
+        launchRocket(cx, VH * (0.22 + Math.random() * 0.16), {
+          type: secsLeft % 2 === 0 ? 'ring' : 'peony',
+          power: countdownDuration <= 3 ? 0.95 : 0.88,
+          flightTime: 0.72
+        });
+      }
+    } else if (mode === 'finale') {
+      finaleElapsed += dt;
+      const schedule = [0.0, 2.0, 4.8, 8.0, 11.8];
+      for (let i = 0; i < schedule.length; i++) {
+        if (!finaleWavesFired[i] && finaleElapsed >= schedule[i]) {
+          finaleWavesFired[i] = true;
+          launchFinaleWave(i);
+        }
+      }
+      if (finaleElapsed > 16.0) {
+        mode = 'celebration';
+        nextAutoRocket = 0.6;
+      }
+    }
+
+    // Ambient firework pacing
+    nextAutoRocket -= dt;
+    if (nextAutoRocket <= 0 && mode !== 'final10') {
+      const busy = mode === 'finale' ? 0.55 : mode === 'celebration' ? 1.05 : 2.3;
+      const jitter = reducedMotion ? 1.9 : 1.0;
+      nextAutoRocket = (busy + Math.random() * (mode === 'countdown' ? 2.2 : 1.3)) * jitter;
+      const tx = VW * (0.14 + Math.random() * 0.72);
+      const ty = VH * (0.17 + Math.random() * 0.27);
+      launchRocket(tx, ty);
+      if (!reducedMotion && mode === 'celebration' && Math.random() < 0.35) {
+        setTimeout(() => launchRocket(VW * (0.16 + Math.random() * 0.68), VH * (0.20 + Math.random() * 0.24)), 220);
+      }
+    }
+
+    // Subtle drifting sky lanterns
+    nextLanternTime -= dt;
+    if (nextLanternTime <= 0 && lanterns.length < (mode === 'countdown' ? 5 : 9)) {
+      spawnSkyLantern();
+      nextLanternTime = 4.5 + Math.random() * 4.5;
+    }
+
+    // Occasional diagonal shooting star
+    nextShootingStar -= dt;
+    if (nextShootingStar <= 0 && !reducedMotion) {
+      nextShootingStar = 11 + Math.random() * 14;
+      shootingStars.push({
+        x: Math.random() * VW * 0.65,
+        y: 8 + Math.random() * (HORIZON_Y * 0.28),
+        vx: 110 + Math.random() * 55,
+        vy: 36 + Math.random() * 24,
+        life: 0, maxLife: 0.72
+      });
+    }
+
+    // Rooftop fountain sparkler (auto-fires occasionally in celebration)
+    nextFountain -= dt;
+    if (nextFountain <= 0 && mode === 'celebration') {
+      if (Math.random() < 0.3) triggerRooftopFountain(3.2);
+      nextFountain = 18 + Math.random() * 16;
+    }
+
+    // Update clouds
+    for (let i = 0; i < CLOUDS.length; i++) {
+      const c = CLOUDS[i];
+      c.x += c.speed * dt * (reducedMotion ? 0.3 : 1);
+      if (c.x - c.w > VW + 30) c.x = -c.w - 20;
+    }
+
+    // Update bridge traffic
+    for (let i = 0; i < TRAFFIC.length; i++) {
+      const tr = TRAFFIC[i];
+      tr.x += tr.dir * tr.speed * dt;
+      if (tr.x > BRIDGE.x2) tr.x = BRIDGE.x1;
+      if (tr.x < BRIDGE.x1) tr.x = BRIDGE.x2;
+    }
+
+    // Update harbor ferries
+    for (let i = 0; i < BOATS.length; i++) {
+      const b = BOATS[i];
+      b.x += b.dir * b.speed * dt * (reducedMotion ? 0.4 : 1);
+      if (b.dir > 0 && b.x > VW + 18) b.x = -18;
+      if (b.dir < 0 && b.x < -18) b.x = VW + 18;
+    }
+
+    // Update cat alertness & blink
+    if (CAT.perkTimer > 0) CAT.perkTimer = Math.max(0, CAT.perkTimer - dt);
+    CAT.blinkTimer -= dt;
+    if (CAT.blinkTimer < -0.18) CAT.blinkTimer = 2.6 + Math.random() * 4.2;
+
+    // Update shooting stars
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const s = shootingStars[i];
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.life += dt;
+      if (s.life >= s.maxLife) shootingStars.splice(i, 1);
+    }
+
+    // Update lanterns
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      l.life += dt;
+      l.x += (l.vx + Math.sin(time * 0.9 + l.phase) * 3.5) * dt;
+      l.y += l.vy * dt;
+      if (l.life >= l.maxLife || l.y < -12 || l.x > VW + 16) lanterns.splice(i, 1);
+    }
+
+    // Update rockets
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.t += dt;
+      r.vy += r.g * dt;
+      r.x += r.vx * dt;
+      r.y += r.vy * dt;
+      r.trailTimer -= dt;
+      if (r.trailTimer <= 0) {
+        r.trailTimer = 0.022;
+        spawnParticle({
+          x: r.x + (Math.random() - 0.5) * 1.2,
+          y: r.y + (Math.random() - 0.5) * 1.2,
+          vx: (Math.random() - 0.5) * 6,
+          vy: 8 + Math.random() * 10,
+          g: 18, drag: 0.92,
+          life: 0, maxLife: 0.24 + Math.random() * 0.16,
+          pal: FW_PALETTES[0], trail: [], trailLen: 0, twinkle: false, spark: true
+        });
+      }
+      if (r.t >= r.fuse) {
+        explodeRocket(r);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // Update rooftop fountains
+    for (let i = fountains.length - 1; i >= 0; i--) {
+      const f = fountains[i];
+      f.life += dt;
+      const count = 4;
+      for (let k = 0; k < count; k++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * 0.42;
+        const spd = 48 + Math.random() * 44;
+        spawnParticle({
+          x: f.x, y: f.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          g: 112, drag: 0.98,
+          life: 0, maxLife: 0.48 + Math.random() * 0.32,
+          pal: Math.random() < 0.2 ? FW_PALETTES[1] : FW_PALETTES[0],
+          trail: [], trailLen: 2, twinkle: true, spark: true
+        });
+      }
+      glows.push({ x: f.x, y: f.y - 6, r: 22, rgb: [255, 200, 108], strength: 0.25, life: 0, maxLife: 0.08 });
+      if (f.life >= f.maxLife) fountains.splice(i, 1);
+    }
+
+    // Update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life += dt;
+      if (p.trailLen > 0) {
+        p.trail.push([p.x, p.y]);
+        if (p.trail.length > p.trailLen) p.trail.shift();
+      }
+      const d = Math.pow(p.drag, dt * 60);
+      p.vx *= d;
+      p.vy = p.vy * d + p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      if (p.life >= p.maxLife || p.y > ROOF_Y + 4) {
+        if (p.splitOnDeath) {
+          for (let k = 0; k < 10; k++) {
+            const ang = (k / 10) * Math.PI * 2 + Math.random() * 0.25;
+            const spd = 24 + Math.random() * 14;
+            spawnParticle({
+              x: p.x, y: p.y,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              g: 32, drag: 0.94,
+              life: 0, maxLife: 0.55 + Math.random() * 0.25,
+              pal: p.splitPal, trail: [], trailLen: 3, twinkle: true
+            });
+          }
+          glows.push({ x: p.x, y: p.y, r: 16, rgb: p.splitPal.hi, strength: 0.35, life: 0, maxLife: 0.28 });
+          Sound.playCrackle((p.x / VW) * 2 - 1, 2);
+        } else if (p.crackleOnDeath) {
+          for (let k = 0; k < 6; k++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 12 + Math.random() * 18;
+            spawnParticle({
+              x: p.x, y: p.y,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              g: 28, drag: 0.92,
+              life: 0, maxLife: 0.22 + Math.random() * 0.14,
+              pal: FW_PALETTES[6], trail: [], trailLen: 0, twinkle: true, spark: true
+            });
+          }
+        }
+        particles.splice(i, 1);
+      }
+    }
+
+    // Update smoke
+    for (let i = smoke.length - 1; i >= 0; i--) {
+      const s = smoke[i];
+      s.life += dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.r += dt * 3.0;
+      if (s.life >= s.maxLife) smoke.splice(i, 1);
+    }
+
+    // Update glows
+    for (let i = glows.length - 1; i >= 0; i--) {
+      const g = glows[i];
+      g.life += dt;
+      if (g.life >= g.maxLife) glows.splice(i, 1);
+    }
+
+    // Decay flash & micro screen shake
+    screenFlash.a = Math.max(0, screenFlash.a - dt * 1.45);
+    if (shake.power > 0.05) {
+      shake.power = Math.max(0, shake.power - dt * 6.5);
+      shake.x = Math.round((Math.random() * 2 - 1) * shake.power);
+      shake.y = Math.round((Math.random() * 2 - 1) * shake.power);
+    } else {
+      shake.x = 0; shake.y = 0; shake.power = 0;
+    }
+  }
+
+  /* =========================================================================
+     9. FRAME RENDERER (Multi-Pass Pixel Art Pipeline!)
+  ========================================================================= */
+  function sampleCloudLight(x, y) {
+    let lr = 0, lg = 0, lb = 0;
+    for (let i = 0; i < glows.length; i++) {
+      const g = glows[i];
+      const f = 1 - g.life / g.maxLife;
+      const d = Math.hypot(x - g.x, y - g.y);
+      const rad = g.r * 2.1;
+      if (d < rad) {
+        const k = (1 - d / rad) * f * g.strength * 1.4;
+        lr += g.rgb[0] * k;
+        lg += g.rgb[1] * k;
+        lb += g.rgb[2] * k;
+      }
+    }
+    return [lr, lg, lb];
+  }
+
+  function render() {
+    // Pass 1: Copy static pre-baked twilight + moon + mountains + bridge + skyline + rooftop
+    fb.set(bgBuf);
+
+    // Pass 2: Twinkling stars (only sky pixels!)
+    for (let i = 0; i < STARS.length; i++) {
+      const s = STARS[i];
+      const tw = 0.55 + 0.45 * Math.sin(time * s.speed * (reducedMotion ? 0.3 : 1) + s.phase);
+      const idx = s.y * VW + s.x;
+      if (maskBuf[idx] !== 0) continue;
+      // Avoid drawing stars straight onto moon face
+      if (Math.hypot(s.x - MOON_X, s.y - MOON_Y) <= MOON_R + 1) continue;
+      addPx(s.x, s.y, s.rgb[0], s.rgb[1], s.rgb[2], tw * (s.tier === 2 ? 0.95 : s.tier === 1 ? 0.65 : 0.38));
+      if (s.tier === 2 && tw > 0.72) {
+        addPx(s.x - 1, s.y, s.rgb[0], s.rgb[1], s.rgb[2], (tw - 0.72) * 1.4);
+        addPx(s.x + 1, s.y, s.rgb[0], s.rgb[1], s.rgb[2], (tw - 0.72) * 1.4);
+        addPx(s.x, s.y - 1, s.rgb[0], s.rgb[1], s.rgb[2], (tw - 0.72) * 1.4);
+        addPx(s.x, s.y + 1, s.rgb[0], s.rgb[1], s.rgb[2], (tw - 0.72) * 1.4);
+      }
+    }
+
+    // Pass 3: Shooting stars
+    for (let i = 0; i < shootingStars.length; i++) {
+      const st = shootingStars[i];
+      const f = Math.sin((st.life / st.maxLife) * Math.PI);
+      for (let t = 0; t < 18; t++) {
+        const px = Math.round(st.x - st.vx * 0.012 * t);
+        const py = Math.round(st.y - st.vy * 0.012 * t);
+        if (px >= 0 && px < VW && py >= 0 && py < HORIZON_Y && maskBuf[py * VW + px] === 0) {
+          addPx(px, py, 255, 244, 214, (1 - t / 18) * f * 0.92);
+        }
+      }
+    }
+
+    // Pass 4: Sweeping Celebration Searchlights (subtle dithered beams behind clouds/skyline!)
+    const beamStrength = mode === 'finale' ? 0.34 : mode === 'celebration' ? 0.18 : 0.07;
+    if (beamStrength > 0.05) {
+      const origins = [
+        [VW * 0.32, Math.sin(time * 0.42) * 0.55 - 0.15, [255, 224, 168]],
+        [VW * 0.68, -Math.sin(time * 0.38 + 1.2) * 0.55 + 0.15, [156, 206, 255]]
+      ];
+      origins.forEach(([ox, ang, rgb]) => {
+        const sinA = Math.sin(ang), cosA = Math.cos(ang);
+        const maxLen = HORIZON_Y * 0.95;
+        for (let d = 12; d < maxLen; d += 1) {
+          const halfW = 1.5 + d * 0.055;
+          const cx = ox + sinA * d;
+          const cy = HORIZON_Y - cosA * d;
+          if (cy < 0) break;
+          const fade = Math.pow(1 - d / maxLen, 1.3) * beamStrength;
+          const x0 = Math.max(0, Math.floor(cx - halfW));
+          const x1 = Math.min(VW - 1, Math.ceil(cx + halfW));
+          const yy = cy | 0;
+          const by = (yy & 3) << 2;
+          const row = yy * VW;
+          for (let xx = x0; xx <= x1; xx++) {
+            if (maskBuf[row + xx] !== 0) continue;
+            const side = 1 - Math.abs(xx - cx) / halfW;
+            const q = fade * side;
+            if (q > (BAYER4[by | (xx & 3)] + 0.5) / 16 * 0.45) {
+              addPx(xx, yy, rgb[0], rgb[1], rgb[2], q * 0.55);
+            }
+          }
+        }
+      });
+    }
+
+    // Pass 5: Drifting Cumulus Clouds (dynamically lit from beneath by firework bursts!)
+    for (let i = 0; i < CLOUDS.length; i++) {
+      const c = CLOUDS[i];
+      const [lr, lg, lb] = sampleCloudLight(c.x, c.y);
+      const baseR = c.layer ? 24 : 20;
+      const baseG = c.layer ? 30 : 27;
+      const baseB = c.layer ? 60 : 54;
+      for (let p = 0; p < c.puffs.length; p++) {
+        const pf = c.puffs[p];
+        const px = Math.round(c.x + pf.ox);
+        const py = Math.round(c.y + pf.oy);
+        const r = pf.r;
+        for (let dy = -r; dy <= Math.floor(r * 0.45); dy++) {
+          const yy = py + dy;
+          if (yy < 0 || yy >= HORIZON_Y - 12) continue;
+          const row = yy * VW;
+          const rimLit = dy >= Math.floor(r * 0.05) ? 1.0 : 0.3;
+          for (let dx = -r; dx <= r; dx++) {
+            if (dx * dx + dy * dy > r * r) continue;
+            const xx = px + dx;
+            if (xx < 0 || xx >= VW) continue;
+            if (maskBuf[row + xx] !== 0) continue;
+            // Don't paint harsh cloud over moon center
+            if (Math.hypot(xx - MOON_X, yy - MOON_Y) < MOON_R + 2 && (xx + yy) % 2 === 0) continue;
+            const cr = clamp(baseR + lr * rimLit, 0, 255);
+            const cg = clamp(baseG + lg * rimLit, 0, 255);
+            const cb = clamp(baseB + lb * rimLit, 0, 255);
+            blendPx(xx, yy, cr, cg, cb, c.layer ? 0.42 : 0.28);
+          }
+        }
+      }
+    }
+
+    // Pass 6: Soft Dithered Firework Smoke Puffs
+    for (let i = 0; i < smoke.length; i++) {
+      const s = smoke[i];
+      const f = (1 - s.life / s.maxLife) * 0.24;
+      const x0 = Math.max(0, Math.floor(s.x - s.r));
+      const x1 = Math.min(VW - 1, Math.ceil(s.x + s.r));
+      const y0 = Math.max(0, Math.floor(s.y - s.r * 0.65));
+      const y1 = Math.min(HORIZON_Y - 1, Math.ceil(s.y + s.r * 0.65));
+      for (let y = y0; y <= y1; y++) {
+        const by = (y & 3) << 2;
+        const row = y * VW;
+        for (let x = x0; x <= x1; x++) {
+          if (maskBuf[row + x] !== 0) continue;
+          const dx = (x - s.x) / s.r;
+          const dy = (y - s.y) / (s.r * 0.65);
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= 1) continue;
+          if ((1 - d2) * f > (BAYER4[by | (x & 3)] + 0.5) / 16 * 0.32) {
+            blendPx(x, y, 60 + s.rgb[0] * 0.2, 66 + s.rgb[1] * 0.2, 102 + s.rgb[2] * 0.2, 0.38);
+          }
+        }
+      }
+    }
+
+    // Pass 7: Animated Windows, Aviation Beacons, Ferris Wheel, Bridge Traffic
+    for (let i = 0; i < WINDOWS.length; i++) {
+      const w = WINDOWS[i];
+      const on = Math.sin(time * w.rate + w.phase) > -0.35;
+      const col = on ? packRGB(w.rgb[0], w.rgb[1], w.rgb[2]) : packRGB(12, 16, 36);
+      fillRect(fb, w.x, w.y, w.w, w.h, col);
+    }
+
+    for (let i = 0; i < BEACONS.length; i++) {
+      const b = BEACONS[i];
+      const pulse = Math.sin(time * 2.8 + b.phase);
+      if (pulse > 0.35) {
+        addPx(b.x, b.y, b.col[0], b.col[1], b.col[2], 1);
+        addPx(b.x - 1, b.y, b.col[0], b.col[1], b.col[2], 0.35);
+        addPx(b.x + 1, b.y, b.col[0], b.col[1], b.col[2], 0.35);
+        addPx(b.x, b.y - 1, b.col[0], b.col[1], b.col[2], 0.35);
+      }
+    }
+
+    // Rotating Harbor Ferris Wheel!
+    drawFerrisWheel();
+
+    // Bridge traffic cars
+    for (let i = 0; i < TRAFFIC.length; i++) {
+      const tr = TRAFFIC[i];
+      const x = Math.round(tr.x);
+      const y = BRIDGE.yDeck - 1;
+      if (tr.dir > 0) {
+        setPx(fb, x, y, packRGB(255, 244, 198));
+        setPx(fb, x - 1, y, packRGB(255, 110, 120));
+      } else {
+        setPx(fb, x, y, packRGB(255, 110, 120));
+        setPx(fb, x + 1, y, packRGB(255, 244, 198));
+      }
+    }
+
+    // Pass 8: Floating Sky Lanterns
+    for (let i = 0; i < lanterns.length; i++) {
+      const l = lanterns[i];
+      const lx = Math.round(l.x);
+      const ly = Math.round(l.y);
+      const fade = clamp(Math.min(l.life * 2, (l.maxLife - l.life) * 0.4), 0, 1);
+      const flick = 0.88 + 0.12 * Math.sin(time * 9 + l.phase);
+      addDitherGlow(lx, ly, l.scale ? 7 : 5, [255, 178, 86], 0.32 * fade * flick, 1);
+      if (l.scale) {
+        blendPx(lx - 1, ly - 1, 255, 168, 78, fade);
+        blendPx(lx,     ly - 1, 255, 214, 128, fade);
+        blendPx(lx + 1, ly - 1, 255, 168, 78, fade);
+        blendPx(lx - 1, ly,     255, 148, 66, fade);
+        blendPx(lx,     ly,     255, 248, 212, fade);
+        blendPx(lx + 1, ly,     255, 148, 66, fade);
+        blendPx(lx,     ly + 1, 255, 194, 102, fade);
+      } else {
+        blendPx(lx, ly - 1, 255, 190, 98, fade);
+        blendPx(lx, ly,     255, 244, 204, fade);
+      }
+    }
+
+    // Pass 9: Real-Time Firework Dither Blooms & Particles & Rockets
+    for (let i = 0; i < glows.length; i++) {
+      const g = glows[i];
+      const f = Math.pow(1 - g.life / g.maxLife, 1.5);
+      addDitherGlow(g.x, g.y, g.r * (0.75 + 0.35 * (g.life / g.maxLife)), g.rgb, g.strength * f, 1);
+    }
+
+    // Ascending rockets
+    for (let i = 0; i < rockets.length; i++) {
+      const r = rockets[i];
+      setPx(fb, Math.round(r.x), Math.round(r.y), packRGB(255, 252, 232));
+      addPx(Math.round(r.x), Math.round(r.y + 1), r.pal.hi[0], r.pal.hi[1], r.pal.hi[2], 0.9);
+      addPx(Math.round(r.x), Math.round(r.y - 1), 255, 238, 190, 0.45);
+    }
+
+    // Burst particles + quantized pixel color ramps + trails
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const u = clamp(p.life / p.maxLife, 0, 1);
+      const pal = p.pal;
+      // Stepped pyrotechnic ramp: white core -> hi -> mid -> deep jewel -> fade
+      let rgb;
+      if (u < 0.16) rgb = pal.core;
+      else if (u < 0.44) rgb = pal.hi;
+      else if (u < 0.74) rgb = pal.mid;
+      else rgb = pal.lo;
+
+      let alpha = u < 0.75 ? 1 : (1 - u) / 0.25;
+      if (p.twinkle && u > 0.42 && Math.sin(time * 28 + i * 3.7) < 0.05) {
+        alpha *= 0.22;
+      }
+
+      // Draw crisp trail segments
+      const tl = p.trail.length;
+      for (let t = 0; t < tl; t++) {
+        const pt = p.trail[t];
+        const tf = ((t + 1) / (tl + 1)) * 0.68 * alpha;
+        const trgb = t < tl * 0.4 ? pal.lo : pal.mid;
+        addPx(Math.round(pt[0]), Math.round(pt[1]), trgb[0], trgb[1], trgb[2], tf);
+      }
+
+      const px = Math.round(p.x), py = Math.round(p.y);
+      if (p.size === 2) {
+        blendPx(px, py, rgb[0], rgb[1], rgb[2], alpha);
+        addPx(px + 1, py, rgb[0], rgb[1], rgb[2], alpha * 0.8);
+        addPx(px, py + 1, rgb[0], rgb[1], rgb[2], alpha * 0.8);
+      } else {
+        if (p.spark) addPx(px, py, rgb[0], rgb[1], rgb[2], alpha);
+        else blendPx(px, py, rgb[0], rgb[1], rgb[2], alpha);
+        if (u < 0.35 && !p.spark) {
+          addPx(px - 1, py, pal.hi[0], pal.hi[1], pal.hi[2], 0.22 * (1 - u));
+          addPx(px + 1, py, pal.hi[0], pal.hi[1], pal.hi[2], 0.22 * (1 - u));
+          addPx(px, py - 1, pal.hi[0], pal.hi[1], pal.hi[2], 0.22 * (1 - u));
+          addPx(px, py + 1, pal.hi[0], pal.hi[1], pal.hi[2], 0.22 * (1 - u));
+        }
+      }
+    }
+
+    // Pass 10: Real-Time Scanline-Rippled Harbor Water Reflections!
+    renderWaterReflections();
+
+    // Harbor barges & gently gliding ferry boats (drawn ON TOP of water reflections!)
+    drawHarborVessels();
+
+    // Pass 11: Cozy Rooftop Foreground Elements (dynamic rim light + string lights + friends + cat!)
+    applyDynamicRimLighting();
+    drawRooftopElements();
+
+    // Pass 12: Crisp Pixel Sky Text (Countdown clock / final 10 / HAPPY NEW YEAR 2027!)
+    drawSkyTypography();
+
+    // Pass 13: Subtle Warm Flash & Micro Camera Shake
+    if (screenFlash.a > 0.01) {
+      const a = Math.min(0.45, screenFlash.a);
+      const fr = screenFlash.r, fg = screenFlash.g, fbCol = screenFlash.b;
+      for (let i = 0; i < fb.length; i++) {
+        const dst = fb[i];
+        const dr = IS_LE ? dst & 255 : (dst >> 24) & 255;
+        const dg = IS_LE ? (dst >> 8) & 255 : (dst >> 16) & 255;
+        const db = IS_LE ? (dst >> 16) & 255 : (dst >> 8) & 255;
+        fb[i] = packRGB(dr + fr * a, dg + fg * a, db + fbCol * a);
+      }
+    }
+
+    if (shake.x !== 0 || shake.y !== 0) {
+      ctx.fillStyle = '#090c1f';
+      ctx.fillRect(0, 0, VW, VH);
+    }
+    ctx.putImageData(imgData, shake.x, shake.y);
+  }
+
+  function drawFerrisWheel() {
+    const { x, y, r } = FERRIS;
+    const legs = packRGB(34, 42, 76);
+    drawLinePx(fb, x - Math.round(r * 0.52), HORIZON_Y - 1, x, y, legs);
+    drawLinePx(fb, x + Math.round(r * 0.52), HORIZON_Y - 1, x, y, legs);
+    // Rim glow
+    drawCircleOutline(x, y, r, packRGB(52, 66, 114), fb);
+    const spokes = 10;
+    const rot = time * (reducedMotion ? 0.06 : 0.19);
+    const colors = [[255, 198, 108], [99, 242, 200], [255, 128, 152], [146, 208, 255]];
+    for (let i = 0; i < spokes; i++) {
+      const a = rot + (i / spokes) * Math.PI * 2;
+      const gx = Math.round(x + Math.cos(a) * r);
+      const gy = Math.round(y + Math.sin(a) * r);
+      drawLinePx(fb, x, y, gx, gy, packRGB(40, 50, 88));
+      const c = colors[i % colors.length];
+      setPx(fb, gx, gy, packRGB(c[0], c[1], c[2]));
+      setPx(fb, gx, gy + 1, packRGB(255, 243, 214));
+      addPx(gx, gy, c[0], c[1], c[2], 0.45);
+    }
+    fillCircle(fb, x, y, 2, packRGB(255, 214, 134));
+  }
+
+  function renderWaterReflections() {
+    const waterH = Math.max(1, WATER_BOT - WATER_TOP);
+    for (let y = WATER_TOP; y < WATER_BOT; y++) {
+      const dist = y - WATER_TOP;
+      const t = dist / waterH;
+      const srcY = Math.round(HORIZON_Y - 2 - dist * 1.9);
+      const waveAmp = 0.6 + t * 2.2;
+      const waveShift = Math.sin(y * 0.55 - time * 2.6 * (reducedMotion ? 0.35 : 1)) * waveAmp
+                      + Math.cos(y * 0.27 + time * 1.45) * (0.4 + t * 0.8);
+      const shimmer = 0.72 - t * 0.34;
+      const darkStripe = Math.sin(y * 1.3 + time * 1.9) > 0.72 ? 0.72 : 1.0;
+      const row = y * VW;
+      const validSrc = srcY >= 0 && srcY < HORIZON_Y;
+      const srcRow = srcY * VW;
+      for (let x = 0; x < VW; x++) {
+        let sr = 12, sg = 18, sb = 44;
+        if (validSrc) {
+          const sx = clamp((x + Math.round(waveShift)) | 0, 0, VW - 1);
+          const p = fb[srcRow + sx];
+          if (IS_LE) {
+            sr = p & 255; sg = (p >> 8) & 255; sb = (p >> 16) & 255;
+          } else {
+            sr = (p >> 24) & 255; sg = (p >> 16) & 255; sb = (p >> 8) & 255;
+          }
+        }
+        // Subtle deep blue-indigo water absorption + preserve warm sparkles & firework colors brightly!
+        const lum = sr * 0.3 + sg * 0.59 + sb * 0.11;
+        const boost = lum > 135 ? 1.18 : 0.72;
+        const rr = (sr * shimmer * boost * 0.82 + 4) * darkStripe;
+        const gg = (sg * shimmer * boost * 0.86 + 7) * darkStripe;
+        const bb = (sb * shimmer * boost * 0.94 + 18) * darkStripe;
+        fb[row + x] = packRGB(rr, gg, bb);
+      }
+    }
+
+    // Warm golden vertical shimmering ripples right beneath seawall streetlamps!
+    for (let i = 0; i < STREETLAMPS.length; i++) {
+      const lamp = STREETLAMPS[i];
+      for (let dy = 0; dy < Math.min(20, waterH); dy++) {
+        const y = WATER_TOP + dy;
+        const dx = Math.round(Math.sin(y * 0.9 + time * 2.5 + i) * (0.6 + dy * 0.08));
+        const f = Math.pow(1 - dy / 20, 1.35) * 0.55;
+        addPx(lamp.x + dx, y, lamp.rgb[0], lamp.rgb[1], lamp.rgb[2], f);
+      }
+    }
+  }
+
+  function drawHarborVessels() {
+    // Anchored pyrotechnic barges
+    for (let i = 0; i < BARGES.length; i++) {
+      const b = BARGES[i];
+      const bob = Math.round(Math.sin(time * 1.8 + i * 2.1) * 0.6);
+      const y = b.y + bob;
+      fillRect(fb, b.x - 5, y, 11, 2, packRGB(20, 22, 38));
+      fillRect(fb, b.x - 4, y - 1, 9, 1, packRGB(34, 36, 58));
+      setPx(fb, b.x - 3, y - 2, packRGB(255, 190, 98));
+      setPx(fb, b.x + 3, y - 2, packRGB(255, 107, 129));
+      // tiny ripple line under hull
+      addPx(b.x - 4, y + 2, 136, 178, 228, 0.28);
+      addPx(b.x + 4, y + 2, 136, 178, 228, 0.28);
+    }
+
+    // Gliding harbor ferries with V-wake & cabin lights
+    for (let i = 0; i < BOATS.length; i++) {
+      const b = BOATS[i];
+      const x = Math.round(b.x);
+      const y = Math.round(b.y + Math.sin(time * 2.2 + i) * 0.5);
+      // Hull
+      fillRect(fb, x - 7, y, 15, 2, packRGB(28, 28, 48));
+      fillRect(fb, x - 5, y - 2, 10, 2, packRGB(46, 50, 78));
+      // Warm cabin windows
+      setPx(fb, x - 3, y - 1, packRGB(255, 220, 146));
+      setPx(fb, x,     y - 1, packRGB(255, 220, 146));
+      setPx(fb, x + 3, y - 1, packRGB(255, 220, 146));
+      // Bow lantern
+      const bowX = b.dir > 0 ? x + 7 : x - 7;
+      setPx(fb, bowX, y - 1, b.dir > 0 ? packRGB(99, 242, 200) : packRGB(255, 107, 129));
+      // Soft sparkling tapered water wake
+      for (let w = 1; w <= 10; w++) {
+        const wx = x - b.dir * (7 + w);
+        const f = (1 - w / 10) * 0.28;
+        if (w % 2 === 1) addPx(wx, y + 1, 148, 198, 242, f);
+        else addPx(wx, y + 2, 118, 166, 218, f * 0.52);
+      }
+    }
+  }
+
+  function applyDynamicRimLighting() {
+    // Aggregate strongest active firework glow to tint the rooftop coping rim!
+    let rr = 0, rg = 0, rb = 0;
+    for (let i = 0; i < glows.length; i++) {
+      const g = glows[i];
+      const f = (1 - g.life / g.maxLife) * g.strength * 0.72;
+      rr += g.rgb[0] * f;
+      rg += g.rgb[1] * f;
+      rb += g.rgb[2] * f;
+    }
+    if (rr + rg + rb < 6) return;
+    const cap = 150;
+    rr = Math.min(cap, rr); rg = Math.min(cap, rg); rb = Math.min(cap, rb);
+    const y0 = Math.max(0, ROOF_Y - 32);
+    for (let y = y0; y < VH; y++) {
+      const row = y * VW;
+      for (let x = 0; x < VW; x++) {
+        if (maskBuf[row + x] === 5) {
+          addPx(x, y, rr, rg, rb, 0.72);
+        }
+      }
+    }
+  }
+
+  function drawRooftopElements() {
+    // Dominant firework tint for rim-lighting our cozy rooftop characters!
+    let fr = 255, fg = 196, fbRim = 112, fAmt = 0.16;
+    let best = 0;
+    for (let i = 0; i < glows.length; i++) {
+      const g = glows[i];
+      const f = (1 - g.life / g.maxLife) * g.strength;
+      if (f > best) {
+        best = f;
+        fr = g.rgb[0]; fg = g.rgb[1]; fbRim = g.rgb[2];
+        fAmt = clamp(f * 0.75, 0.18, 0.68);
+      }
+    }
+    const rimCol = packRGB(lerp(80, fr, fAmt), lerp(64, fg, fAmt), lerp(76, fbRim, fAmt));
+    const brickDark = packRGB(30, 22, 36);
+    const brickMid = packRGB(44, 31, 46);
+    const copingTop = packRGB(84, 62, 74);
+    const copingMid = packRGB(62, 45, 58);
+
+    // Foreground left brick chimney (drawn AFTER water reflections so nothing overwrites it!)
+    if (BUILDINGS.chimney) {
+      const ch = BUILDINGS.chimney;
+      fillRect(fb, 0, ch.y, ch.w, VH - ch.y, brickDark);
+      fillRect(fb, 0, ch.y, ch.w + 2, 2, copingTop);
+      fillRect(fb, 0, ch.y, ch.w + 2, 1, rimCol);
+      fillRect(fb, 0, ch.y + 2, ch.w + 2, 2, copingMid);
+      for (let yy = ch.y + 5; yy < ch.ledgeY + 2; yy += 4) {
+        const off = ((yy / 4) | 0) % 2 === 0 ? 0 : 4;
+        for (let xx = 0; xx < ch.w - 2; xx += 8) {
+          fillRect(fb, xx + off, yy, Math.min(7, ch.w - xx - off), 3, ((xx + yy) % 16 === 0) ? brickMid : brickDark);
+        }
+      }
+    }
+
+    // Foreground right brick pillar supporting the sleepy rooftop cat!
+    if (CAT_POST.pw) {
+      fillRect(fb, CAT_POST.px, CAT_POST.py, CAT_POST.pw, 10, brickMid);
+      fillRect(fb, CAT_POST.px - 1, CAT_POST.py - 1, CAT_POST.pw + 2, 2, copingTop);
+      fillRect(fb, CAT_POST.px - 1, CAT_POST.py - 1, CAT_POST.pw + 2, 1, rimCol);
+      fillRect(fb, CAT_POST.px - 1, CAT_POST.py + 1, CAT_POST.pw + 2, 1, copingMid);
+    }
+
+    // Wooden firework crate & painted rocket tubes!
+    const crateWood = packRGB(84, 52, 38);
+    const crateDark = packRGB(56, 34, 28);
+    const crateEdge = packRGB(122, 78, 52);
+    fillRect(fb, ROOF_CRATE.x, ROOF_CRATE.y, 12, 8, crateWood);
+    fillRect(fb, ROOF_CRATE.x, ROOF_CRATE.y, 12, 1, crateEdge);
+    fillRect(fb, ROOF_CRATE.x, ROOF_CRATE.y, 12, 1, rimCol);
+    fillRect(fb, ROOF_CRATE.x, ROOF_CRATE.y + 4, 12, 1, crateDark);
+    fillRect(fb, ROOF_CRATE.x + 2, ROOF_CRATE.y - 5, 2, 5, packRGB(214, 78, 98));
+    setPx(fb, ROOF_CRATE.x + 2, ROOF_CRATE.y - 6, packRGB(255, 232, 178));
+    fillRect(fb, ROOF_CRATE.x + 6, ROOF_CRATE.y - 7, 2, 7, packRGB(76, 176, 152));
+    setPx(fb, ROOF_CRATE.x + 6, ROOF_CRATE.y - 8, packRGB(255, 190, 98));
+    fillRect(fb, ROOF_CRATE.x + 9, ROOF_CRATE.y - 4, 2, 4, packRGB(214, 152, 72));
+
+    // Wooden string-light poles (anchored solidly into the brick parapet, never floating!)
+    const poleCol = packRGB(42, 32, 48);
+    const poleHi = packRGB(74, 58, 76);
+    for (let i = 0; i < POLES.length; i++) {
+      const p = POLES[i];
+      fillRect(fb, p.x - 1, p.yTop, 2, p.yBot - p.yTop, poleCol);
+      fillRect(fb, p.x - 1, p.yTop, 1, p.yBot - p.yTop, poleHi);
+      fillRect(fb, p.x - 2, p.yTop, 4, 2, copingTop);
+      setPx(fb, p.x - 1, p.yTop, rimCol);
+    }
+
+    // Subtle warm lantern wash along the parapet ledge directly below each festoon span
+    addDitherGlow(Math.round((POLES[0].x + POLES[1].x) * 0.5), ROOF_Y - 11, 24, [255, 198, 120], 0.14);
+    addDitherGlow(Math.round((POLES[2].x + POLES[3].x) * 0.5), ROOF_Y - 11, 24, [255, 198, 120], 0.14);
+
+    // Potted swaying plants
+    for (let i = 0; i < POTTED.length; i++) {
+      const p = POTTED[i];
+      const sw = Math.round(Math.sin(time * 1.4 + i * 2) * 0.7);
+      // Terracotta pot
+      fillRect(fb, p.x - 3, p.y - 5, 7, 5, packRGB(124, 58, 48));
+      fillRect(fb, p.x - 4, p.y - 6, 9, 2, packRGB(154, 72, 58));
+      setPx(fb, p.x - 4, p.y - 6, rimCol);
+      // Leaf fronds
+      const leaf = packRGB(34, 86, 68);
+      const leafHi = packRGB(62, 134, 96);
+      drawLinePx(fb, p.x, p.y - 6, p.x - 4 + sw, p.y - 12, leaf);
+      drawLinePx(fb, p.x, p.y - 6, p.x + 4 + sw, p.y - 13, leaf);
+      drawLinePx(fb, p.x, p.y - 6, p.x + sw, p.y - 14, leafHi);
+      setPx(fb, p.x - 5 + sw, p.y - 11, leafHi);
+      setPx(fb, p.x + 5 + sw, p.y - 12, leafHi);
+    }
+
+    // Swaying overhead festoon cables, bunting flags, and glowing bulbs!
+    const spans = [[POLES[0], POLES[1], 9], [POLES[2], POLES[3], 9]];
+    spans.forEach(([a, b, sag]) => {
+      const wireCol = packRGB(28, 22, 36);
+      const steps = Math.max(8, Math.abs(b.x - a.x));
+      const sway = Math.sin(time * 1.2 + a.x * 0.1) * 0.65;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const wx = Math.round(lerp(a.x, b.x, u));
+        const wy = Math.round(lerp(a.yTop, b.yTop, u) + Math.sin(u * Math.PI) * (sag + sway));
+        setPx(fb, wx, wy, wireCol);
+      }
+    });
+    for (let i = 0; i < BUNTING.length; i++) {
+      const bf = BUNTING[i];
+      const sw = Math.round(Math.sin(time * 2.1 + bf.phase) * 0.55);
+      const c = packRGB(bf.rgb[0] * 0.85, bf.rgb[1] * 0.85, bf.rgb[2] * 0.85);
+      fillRect(fb, bf.x - 1, bf.y - 1, 3, 2, c);
+      setPx(fb, bf.x + sw, bf.y + 1, c);
+    }
+    for (let i = 0; i < STRING_LIGHTS.length; i++) {
+      const bl = STRING_LIGHTS[i];
+      const sway = Math.sin(time * 1.2 + bl.u * 2) * 0.6;
+      const bx = Math.round(bl.ax);
+      const by = Math.round(bl.ay + sway + 1);
+      const pulse = 0.86 + 0.14 * Math.sin(time * 3.0 + bl.phase);
+      addDitherGlow(bx, by, 7, bl.rgb, 0.30 * pulse);
+      setPx(fb, bx, by, packRGB(255, 250, 232));
+      setPx(fb, bx, by + 1, packRGB(bl.rgb[0], bl.rgb[1], bl.rgb[2]));
+    }
+
+    // Cozy Rooftop Friends!
+    for (let i = 0; i < CHARACTERS.length; i++) {
+      drawFriend(CHARACTERS[i], rimCol, fr, fg, fbRim, fAmt);
+    }
+
+    // Sleepy Rooftop Cat (perched on right brick pillar, ears perk up on big booms!)
+    drawCat(rimCol);
+
+    // Subtle steaming lantern mug beside sitting friend
+    const mugX = CHARACTERS[Math.min(1, CHARACTERS.length - 1)].x + 9;
+    const mugY = ROOF_Y - 11;
+    fillRect(fb, mugX, mugY - 2, 3, 3, packRGB(238, 224, 198));
+    setPx(fb, mugX + 3, mugY - 1, packRGB(238, 224, 198));
+    setPx(fb, mugX, mugY - 2, rimCol);
+    // Rising pixel steam curl
+    for (let s = 0; s < 3; s++) {
+      const st = (time * 1.4 + s * 0.33) % 1;
+      const sx = mugX + 1 + Math.round(Math.sin(st * Math.PI * 2 + s) * 0.8);
+      const sy = Math.round(mugY - 4 - st * 6);
+      blendPx(sx, sy, 238, 232, 224, (1 - st) * 0.55);
+    }
+  }
+
+  function drawFriend(c, rimCol, fr, fg, fbRim, fAmt) {
+    const x = c.x;
+    const y = c.y; // parapet top
+    const coat = packRGB(c.coat[0], c.coat[1], c.coat[2]);
+    const scarf = packRGB(c.scarf[0], c.scarf[1], c.scarf[2]);
+    const hair = packRGB(24, 18, 30);
+    const skin = packRGB(232, 188, 158);
+    const breeze = Math.sin(time * 2.4 + c.phase);
+    const headBob = Math.round(Math.sin(time * 1.1 + c.phase) * 0.45);
+    const lookUp = CAT.perkTimer > 0.3 ? -1 : 0;
+
+    if (c.type === 'sitting' || c.type === 'sitting2') {
+      // Dangling sneakers over brick parapet!
+      const swingL = Math.round(Math.sin(time * 2.0 + c.phase) * 0.7);
+      const swingR = Math.round(Math.sin(time * 2.0 + c.phase + 1.6) * 0.7);
+      const jeans = packRGB(34, 46, 82);
+      const shoe = packRGB(228, 214, 198);
+      // Soft dark leg contact shadow on the brick wall face
+      fillRect(fb, x - 3, y + 2, 2, 6, packRGB(18, 12, 24));
+      fillRect(fb, x + 1, y + 2, 2, 6, packRGB(18, 12, 24));
+      fillRect(fb, x - 3, y + 1, 2, 5, jeans);
+      fillRect(fb, x + 1, y + 1, 2, 5, jeans);
+      fillRect(fb, x - 3 + swingL, y + 6, 3, 2, shoe);
+      fillRect(fb, x + 1 + swingR, y + 6, 3, 2, shoe);
+      // Torso sitting on ledge
+      fillRect(fb, x - 4, y - 8, 8, 9, coat);
+      fillRect(fb, x - 4, y - 8, 8, 1, rimCol);
+      // Scarf & fluttering tail
+      fillRect(fb, x - 4, y - 9, 8, 2, scarf);
+      fillRect(fb, x + 4, y - 8 + (breeze > 0 ? -1 : 0), 3, 2, scarf);
+      // Head
+      fillRect(fb, x - 3, y - 15 + headBob + lookUp, 6, 6, skin);
+      fillRect(fb, x - 3, y - 16 + headBob + lookUp, 6, 3, hair);
+      fillRect(fb, x - 3, y - 16 + headBob + lookUp, 6, 1, rimCol);
+      if (c.hat) {
+        const hat = packRGB(c.hat[0], c.hat[1], c.hat[2]);
+        fillRect(fb, x - 3, y - 17 + headBob + lookUp, 6, 3, hat);
+        setPx(fb, x, y - 18 + headBob + lookUp, packRGB(255, 243, 214));
+      }
+      // Subtle eyes looking up toward the sky
+      setPx(fb, x - 1, y - 12 + headBob + lookUp, hair);
+      setPx(fb, x + 2, y - 12 + headBob + lookUp, hair);
+      return;
+    }
+
+    // Standing torso & legs
+    fillRect(fb, x - 4, y - 11, 8, 11, coat);
+    fillRect(fb, x - 4, y - 11, 8, 1, rimCol);
+    fillRect(fb, x - 4, y - 12, 8, 2, scarf);
+    fillRect(fb, x - 7, y - 11 + (breeze > 0 ? 1 : 0), 3, 2, scarf);
+
+    // Head
+    fillRect(fb, x - 3, y - 18 + headBob + lookUp, 6, 6, skin);
+    fillRect(fb, x - 3, y - 19 + headBob + lookUp, 6, 3, hair);
+    if (c.hat) {
+      const hat = packRGB(c.hat[0], c.hat[1], c.hat[2]);
+      fillRect(fb, x - 3, y - 20 + headBob + lookUp, 6, 3, hat);
+      setPx(fb, x, y - 21 + headBob + lookUp, packRGB(255, 243, 214));
+    }
+    fillRect(fb, x - 3, y - (c.hat ? 20 : 19) + headBob + lookUp, 6, 1, rimCol);
+    setPx(fb, x - 1, y - 15 + headBob + lookUp, hair);
+    setPx(fb, x + 2, y - 15 + headBob + lookUp, hair);
+
+    if (c.type === 'sparkler') {
+      // Raised hand waving a sizzling golden sparkler!
+      const swayX = Math.round(Math.sin(time * 3.1) * 2.5);
+      const swayY = Math.round(Math.cos(time * 2.2) * 1.5);
+      const handX = x + 6 + swayX;
+      const handY = y - 17 + swayY;
+      drawLinePx(fb, x + 3, y - 10, handX, handY, coat);
+      setPx(fb, handX, handY, skin);
+      const tipX = handX + 3;
+      const tipY = handY - 4;
+      drawLinePx(fb, handX, handY, tipX, tipY, packRGB(180, 170, 160));
+      // Glowing sparkler core + flying micro-sparks!
+      addDitherGlow(tipX, tipY, 8, [255, 206, 108], 0.50);
+      setPx(fb, tipX, tipY, packRGB(255, 255, 240));
+      for (let s = 0; s < 5; s++) {
+        const ang = (time * 9 + s * 1.37) % (Math.PI * 2);
+        const rad = 1.5 + ((time * 18 + s * 3) % 4.5);
+        addPx(Math.round(tipX + Math.cos(ang) * rad), Math.round(tipY + Math.sin(ang) * rad), 255, 224, 134, 0.95);
+      }
+    } else if (c.type === 'mug') {
+      // Toast raising a glowing warm cup toward the sky!
+      const raise = CAT.perkTimer > 0.2 ? 3 : 0;
+      drawLinePx(fb, x + 3, y - 10, x + 7, y - 14 - raise, coat);
+      fillRect(fb, x + 6, y - 16 - raise, 3, 3, packRGB(246, 232, 202));
+      setPx(fb, x + 6, y - 16 - raise, rimCol);
+    }
+  }
+
+  function drawCat(rimCol) {
+    const x = CAT.x;
+    const y = CAT.y;
+    const fur = packRGB(22, 18, 32);
+    const perk = CAT.perkTimer > 0.15 ? 1 : 0;
+
+    // Animated curling tail
+    for (let t = 0; t < 6; t++) {
+      const tx = x + 4 + Math.round(Math.sin(time * 2.2 + t * 0.6) * 1.1) + (t > 3 ? -1 : 0);
+      const ty = y - 1 - t;
+      setPx(fb, tx, ty, fur);
+    }
+    // Plump sitting silhouette
+    fillRect(fb, x - 3, y - 5, 7, 5, fur);
+    fillRect(fb, x - 2, y - 6, 5, 1, fur);
+    // Head
+    fillRect(fb, x - 3, y - 10 - perk, 6, 4, fur);
+    // Pointy ears (perk straight up during big fireworks!)
+    setPx(fb, x - 3, y - 11 - perk, fur);
+    setPx(fb, x - 3, y - 12 - perk, rimCol);
+    setPx(fb, x + 2, y - 11 - perk, fur);
+    setPx(fb, x + 2, y - 12 - perk, rimCol);
+    setPx(fb, x - 2, y - 10 - perk, rimCol);
+    setPx(fb, x + 1, y - 10 - perk, rimCol);
+
+    // Blinking glowing golden cat eyes
+    if (CAT.blinkTimer > 0) {
+      setPx(fb, x - 2, y - 8 - perk, packRGB(255, 214, 118));
+      setPx(fb, x + 1, y - 8 - perk, packRGB(255, 214, 118));
+    }
+  }
+
+  function drawSkyTypography() {
+    const isNarrow = VW < 290;
+    const isPortrait = VH > VW * 1.1;
+    const outline = [10, 13, 34];
+
+    if (mode === 'final10') {
+      const secs = fakeCountdownStart !== null
+        ? Math.max(1, Math.ceil(countdownDuration - (time - fakeCountdownStart)))
+        : Math.max(1, Math.ceil(getRealMsToNewYear() / 1000));
+      const numStr = String(secs);
+      const sc = isNarrow ? 3 : 4;
+      const pulse = secs <= 3 ? 1.0 : 0.88;
+      const top = [255, 246, 214];
+      const bot = secs <= 3 ? [255, 138, 128] : [255, 190, 98];
+      const introLabel = countdownDuration <= 3 ? 'WELCOME TO ' + TARGET_YEAR : 'GET READY FOR ' + TARGET_YEAR;
+      const countY = Math.round(isPortrait ? clamp(VH * 0.23, 56, 118) : VH * 0.14);
+      drawText5(introLabel, VW / 2, countY, [224, 232, 255], outline, true, 1, 0.95);
+      drawText7(numStr, VW / 2, countY + 14, top, bot, outline, true, sc, pulse, 1.0);
+      return;
+    }
+
+    if (mode === 'finale' || mode === 'celebration') {
+      const fadeIn = mode === 'finale' ? clamp(finaleElapsed * 1.4, 0, 1) : 1;
+      const topY = Math.round(isPortrait ? clamp(VH * 0.20, 48, 102) : clamp(VH * (isNarrow ? 0.11 : 0.068), 12, 28));
+      if (isNarrow) {
+        drawText5('WELCOME TO', VW / 2, topY, [255, 243, 214], outline, true, 1, fadeIn);
+        drawText7(String(TARGET_YEAR), VW / 2, topY + 12, [255, 250, 224], [255, 182, 88], outline, true, 2, fadeIn, 0.85);
+        if (greeting.toIsCustom) {
+          drawText5('FOR ' + greeting.to.slice(0, 22), VW / 2, topY + 35, [255, 214, 152], outline, true, 1, fadeIn * 0.92);
+        }
+      } else {
+        drawText7('HAPPY NEW YEAR', VW / 2, topY, [255, 248, 224], [255, 204, 118], outline, true, 1, fadeIn, 0.55);
+        drawText7(String(TARGET_YEAR), VW / 2, topY + 12, [255, 252, 232], [255, 178, 86], outline, true, 2, fadeIn, 0.95);
+        const sub = greeting.toIsCustom
+          ? 'WELCOME TO ' + TARGET_YEAR + ', ' + greeting.to.slice(0, 22)
+          : (greeting.from ? 'WELCOME TO ' + TARGET_YEAR + ' - ' + greeting.from.slice(0, 18) : '♥ WELCOME TO ' + TARGET_YEAR + ' ♥');
+        drawText5(sub, VW / 2, topY + 35, [224, 232, 255], outline, true, 1, fadeIn * 0.88);
+      }
+      return;
+    }
+
+    // Countdown Mode (default right now on Dec 31, 2026!)
+    const ms = Math.max(0, getRealMsToNewYear());
+    const tot = Math.floor(ms / 1000);
+    const hrs = Math.floor(tot / 3600);
+    const mins = Math.floor((tot % 3600) / 60);
+    const secs = tot % 60;
+    const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    const clockStr = hrs >= 24
+      ? Math.floor(hrs / 24) + 'D ' + pad(hrs % 24) + ':' + pad(mins) + ':' + pad(secs)
+      : pad(hrs) + ':' + pad(mins) + ':' + pad(secs);
+
+    const topY = Math.round(clamp(VH * (isNarrow ? 0.08 : 0.068), 12, 30));
+    drawText5('MIDNIGHT IN', VW / 2, topY, [202, 214, 246], outline, true, 1, 0.92);
+    const clockScale = isNarrow ? 1 : 2;
+    drawText7(clockStr, VW / 2, topY + 10, [255, 248, 224], [255, 194, 102], outline, true, clockScale, 1, 0.45);
+    const subLine = greeting.toIsCustom
+      ? 'COUNTING DOWN WITH ' + greeting.to.slice(0, 22)
+      : 'WELCOME ' + TARGET_YEAR;
+    drawText5(subLine, VW / 2, topY + (clockScale === 2 ? 32 : 22), [255, 216, 154], outline, true, 1, 0.84);
+  }
+
+  /* =========================================================================
+     10. MAIN LOOP & INTERACTION
+  ========================================================================= */
+  let lastFrame = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+    lastFrame = now;
+    update(dt);
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  // Click/tap sky to launch fireworks straight where you aimed!
+  const skyHint = document.getElementById('sky-hint');
+  function hideSkyHint() {
+    if (!showPromptHint) return;
+    showPromptHint = false;
+    skyHint.classList.add('faded');
+  }
+
+  let dragThrottle = 0;
+  let pointerDown = false;
+  function launchAtEvent(e, silentIfDrag = false) {
+    const rect = canvas.getBoundingClientRect();
+    const vx = clamp((e.clientX - rect.left) / SCALE, 12, VW - 12);
+    const vy = clamp((e.clientY - rect.top) / SCALE, 16, HORIZON_Y - 12);
+    const nearestBarge = BARGES.reduce((best, b) =>
+      Math.abs(b.x - vx) < Math.abs(best.x - vx) ? b : best, BARGES[0]);
+    launchRocket(vx, vy, { fromX: nearestBarge.x, silent: silentIfDrag });
+    hideSkyHint();
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    pointerDown = true;
+    launchAtEvent(e, false);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pointerDown) return;
+    const now = performance.now();
+    if (now - dragThrottle > 190) {
+      dragThrottle = now;
+      launchAtEvent(e, true);
+    }
+  });
+  window.addEventListener('pointerup', () => { pointerDown = false; });
+
+  // Double-click launches a celebratory triple fan!
+  canvas.addEventListener('dblclick', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const vx = clamp((e.clientX - rect.left) / SCALE, 32, VW - 32);
+    const vy = clamp((e.clientY - rect.top) / SCALE, 24, HORIZON_Y - 22);
+    launchRocket(vx - 26, vy + 6, { type: 'peony', power: 0.95 });
+    setTimeout(() => launchRocket(vx, vy - 8, { type: 'star', power: 1.15 }), 90);
+    setTimeout(() => launchRocket(vx + 26, vy + 6, { type: 'peony', power: 0.95 }), 180);
+  });
+
+  /* =========================================================================
+     11. UI CONTROLS, WISH CARD, SHARE LINK & POSTCARD EXPORT
+  ========================================================================= */
+  const hud = document.getElementById('hud');
+  const showUiBtn = document.getElementById('show-ui-btn');
+  const btnCard = document.getElementById('btn-card');
+  const lovePopup = document.getElementById('love-popup');
+  const envArrow = document.getElementById('env-arrow');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  let lovePopupTimer = null;
+  let envelopeOpened = false;
+  let arrowShown = false;
+
+  function showLovePopup() {
+    lovePopup.classList.add('visible');
+    clearTimeout(lovePopupTimer);
+    lovePopupTimer = setTimeout(() => lovePopup.classList.remove('visible'), 6800);
+  }
+
+  function positionEnvArrow() {
+    if (!arrowShown || envelopeOpened || hud.classList.contains('hidden')) return;
+    const rect = btnCard.getBoundingClientRect();
+    envArrow.style.left = Math.round(rect.left + rect.width / 2) + 'px';
+    envArrow.style.top = Math.round(rect.top - 10) + 'px';
+  }
+
+  function showEnvArrow() {
+    if (envelopeOpened || wishOverlay.classList.contains('open')) return;
+    arrowShown = true;
+    setUiHidden(false);
+    btnCard.classList.add('nudge');
+    envArrow.classList.add('visible');
+    positionEnvArrow();
+  }
+
+  function dismissEnvArrow() {
+    envelopeOpened = true;
+    arrowShown = false;
+    btnCard.classList.remove('nudge');
+    envArrow.classList.remove('visible');
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2300);
+  }
+
+  function setUiHidden(hidden) {
+    hud.classList.toggle('hidden', hidden);
+    showUiBtn.classList.toggle('visible', hidden);
+    if (hidden) {
+      hideSkyHint();
+      envArrow.classList.remove('visible');
+    } else if (arrowShown && !envelopeOpened) {
+      envArrow.classList.add('visible');
+      positionEnvArrow();
+    }
+  }
+
+  // Sound toggle
+  const btnSound = document.getElementById('btn-sound');
+  const iconOff = document.getElementById('icon-sound-off');
+  const iconOn = document.getElementById('icon-sound-on');
+  function toggleSound() {
+    const next = !Sound.isEnabled();
+    Sound.setEnabled(next);
+    btnSound.setAttribute('aria-pressed', String(next));
+    btnSound.classList.toggle('active', next);
+    iconOff.style.display = next ? 'none' : 'block';
+    iconOn.style.display = next ? 'block' : 'none';
+    if (next) {
+      Sound.playChime(76, 0.08, 0.65, 0);
+      showToast('Sound on');
+    } else {
+      showToast('Sound muted');
+    }
+  }
+  btnSound.addEventListener('click', toggleSound);
+
+  // Finale button
+  document.getElementById('btn-finale').addEventListener('click', () => {
+    hideSkyHint();
+    startMidnightFinale();
+    showToast('Countdown started!');
+  });
+
+  // Lantern button
+  document.getElementById('btn-lantern').addEventListener('click', () => {
+    hideSkyHint();
+    spawnSkyLantern();
+    Sound.playLantern();
+  });
+
+  // Hide UI button
+  document.getElementById('btn-hide').addEventListener('click', () => setUiHidden(true));
+  showUiBtn.addEventListener('click', () => setUiHidden(false));
+
+  // Wish Card Modal (strictly safe textContent — never innerHTML!)
+  const wishOverlay = document.getElementById('wish-overlay');
+  const wishTo = document.getElementById('wish-to');
+  const wishBody = document.getElementById('wish-body');
+  const wishFrom = document.getElementById('wish-from');
+
+  function syncWishCardText() {
+    wishTo.textContent = greeting.toIsCustom ? 'To ' + greeting.to + ',' : 'Oye legend,';
+    wishBody.textContent = greeting.msg;
+    wishFrom.textContent = greeting.from ? '— ' + greeting.from : '— Team Survive ' + TARGET_YEAR;
+  }
+  syncWishCardText();
+
+  function openOverlay(el) {
+    closeOverlays();
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    const closeBtn = el.querySelector('.card-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeOverlays() {
+    [wishOverlay, shareOverlay].forEach((el) => {
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  btnCard.addEventListener('click', () => {
+    dismissEnvArrow();
+    lovePopup.classList.remove('visible');
+    syncWishCardText();
+    openOverlay(wishOverlay);
+  });
+  document.getElementById('wish-close').addEventListener('click', closeOverlays);
+  wishOverlay.addEventListener('click', (e) => { if (e.target === wishOverlay) closeOverlays(); });
+  document.getElementById('wish-finale-btn').addEventListener('click', () => {
+    closeOverlays();
+    startMidnightFinale();
+  });
+  document.getElementById('wish-customize-btn').addEventListener('click', () => {
+    openShareModal();
+  });
+
+  // Share / Personalize Modal
+  const shareOverlay = document.getElementById('share-overlay');
+  const inpTo = document.getElementById('inp-to');
+  const inpFrom = document.getElementById('inp-from');
+  const inpMsg = document.getElementById('inp-msg');
+  const urlPreview = document.getElementById('share-url-preview');
+
+  function buildShareUrl() {
+    const base = window.location.origin === 'null'
+      ? window.location.href.split('?')[0]
+      : window.location.origin + window.location.pathname;
+    const p = new URLSearchParams();
+    const to = sanitizeParam(inpTo.value, 42);
+    const from = sanitizeParam(inpFrom.value, 42);
+    const msg = sanitizeParam(inpMsg.value, 460);
+    if (to) p.set('to', to);
+    if (from) p.set('from', from);
+    if (msg) p.set('msg', msg);
+    const q = p.toString();
+    return q ? base + '?' + q : base;
+  }
+
+  function updateSharePreview() {
+    urlPreview.textContent = buildShareUrl();
+  }
+
+  function openShareModal() {
+    inpTo.value = greeting.toIsCustom ? greeting.to : '';
+    inpFrom.value = greeting.from;
+    inpMsg.value = greeting.msgIsCustom ? greeting.msg : '';
+    updateSharePreview();
+    openOverlay(shareOverlay);
+  }
+
+  [inpTo, inpFrom, inpMsg].forEach((el) => el.addEventListener('input', updateSharePreview));
+  document.getElementById('btn-share').addEventListener('click', openShareModal);
+  document.getElementById('share-close').addEventListener('click', closeOverlays);
+  shareOverlay.addEventListener('click', (e) => { if (e.target === shareOverlay) closeOverlays(); });
+
+  document.getElementById('share-apply-btn').addEventListener('click', () => {
+    const to = sanitizeParam(inpTo.value, 42);
+    const from = sanitizeParam(inpFrom.value, 42);
+    const msg = sanitizeParam(inpMsg.value, 460);
+    greeting = {
+      to: to || DEFAULT_TO,
+      toIsCustom: Boolean(to),
+      from: from || DEFAULT_FROM,
+      msg: msg || DEFAULT_MSG,
+      msgIsCustom: Boolean(msg)
+    };
+    syncWishCardText();
+    closeOverlays();
+    showToast('Greeting updated');
+  });
+
+  document.getElementById('share-reset-btn').addEventListener('click', () => {
+    inpTo.value = '';
+    inpFrom.value = '';
+    inpMsg.value = '';
+    greeting = { to: DEFAULT_TO, toIsCustom: false, from: DEFAULT_FROM, msg: DEFAULT_MSG, msgIsCustom: false };
+    syncWishCardText();
+    updateSharePreview();
+    showToast('Reset to common greeting');
+  });
+
+  document.getElementById('share-copy-btn').addEventListener('click', async () => {
+    const url = buildShareUrl();
+    urlPreview.textContent = url;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Share link copied');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Share link copied');
+    }
+  });
+
+  // Crisp integer-scaled PNG postcard export!
+  function savePostcardPNG() {
+    const outScale = Math.max(3, SCALE);
+    const off = document.createElement('canvas');
+    off.width = VW * outScale;
+    off.height = VH * outScale;
+    const octx = off.getContext('2d');
+    octx.imageSmoothingEnabled = false;
+    octx.drawImage(canvas, 0, 0, off.width, off.height);
+    const a = document.createElement('a');
+    a.download = 'happy-new-year-2027.png';
+    a.href = off.toDataURL('image/png');
+    a.click();
+    showToast('Postcard PNG saved');
+  }
+  document.getElementById('wish-save-btn').addEventListener('click', savePostcardPNG);
+  document.getElementById('share-png-btn').addEventListener('click', savePostcardPNG);
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      if (e.key === 'Escape') closeOverlays();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeOverlays();
+    } else if (e.key === ' ' && !wishOverlay.classList.contains('open') && !shareOverlay.classList.contains('open')) {
+      e.preventDefault();
+      hideSkyHint();
+      launchRocket(VW * (0.16 + Math.random() * 0.68), VH * (0.18 + Math.random() * 0.28));
+    } else if (e.key === 'f' || e.key === 'F') {
+      hideSkyHint();
+      startMidnightFinale();
+      showToast('Countdown started!');
+    } else if (e.key === 'l' || e.key === 'L') {
+      hideSkyHint();
+      spawnSkyLantern();
+      Sound.playLantern();
+    } else if (e.key === 'm' || e.key === 'M') {
+      toggleSound();
+    } else if (e.key === 'c' || e.key === 'C') {
+      if (wishOverlay.classList.contains('open')) closeOverlays();
+      else { dismissEnvArrow(); lovePopup.classList.remove('visible'); syncWishCardText(); openOverlay(wishOverlay); }
+    } else if (e.key === 'h' || e.key === 'H') {
+      setUiHidden(!hud.classList.contains('hidden'));
+    }
+  });
+
+  /* =========================================================================
+     12. BOOT!
+  ========================================================================= */
+  window.addEventListener('resize', () => { resizeScene(); positionEnvArrow(); });
+  resizeScene();
+
+  // Unmuted by default: attempt immediate AudioContext start, plus seamless first-gesture unlock
+  Sound.unlockIfEnabled();
+  ['pointerdown', 'touchstart', 'keydown'].forEach((ev) => {
+    window.addEventListener(ev, () => Sound.unlockIfEnabled(), { once: true, passive: true });
+  });
+
+  // Start immediately with a subtle pair of lanterns rising during the 3-second countdown!
+  spawnSkyLantern(VW * 0.22);
+  spawnSkyLantern(VW * 0.78);
+  setTimeout(hideSkyHint, 10000);
+  // After 10 seconds on screen, gently point a bouncing arrow straight at the Wish envelope!
+  setTimeout(showEnvArrow, 10000);
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
