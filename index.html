@@ -543,8 +543,216 @@
     }
   }
 
+  /* Pure black pre-2027 lock screen & post-2027 "I have something for you." curtain */
+  #gate {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    color: #f5f5f3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(20px, 6vw, 48px);
+    z-index: 60;
+    opacity: 1;
+    transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  #gate.unlocked {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #gate.gone {
+    display: none;
+  }
+
+  #gate-timer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 2.4vh, 24px);
+    width: 100%;
+    transition: opacity 320ms ease;
+  }
+
+  #gate-timer-wrap.hidden {
+    display: none;
+  }
+
+  #gate-clock {
+    margin: 0;
+    font-size: clamp(2.8rem, 15.5vw, 11rem);
+    font-weight: 300;
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: #f5f5f3;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  #gate-clock .sep {
+    opacity: 0.42;
+    font-weight: 200;
+    padding: 0 0.04em;
+    transition: opacity 120ms linear;
+  }
+
+  #gate-clock.tick-off .sep {
+    opacity: 0.16;
+  }
+
+  .gate-progress {
+    width: min(460px, 76vw);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gate-track {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+
+  .gate-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: #ffffff;
+    transition: width 350ms linear;
+  }
+
+  .gate-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #5a5a5a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #gate-final {
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  #gate-final.active {
+    display: flex;
+  }
+
+  #gate-final-num {
+    margin: 0;
+    font-size: clamp(8rem, 42vw, 24rem);
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: #ffffff;
+    position: relative;
+    z-index: 2;
+    will-change: transform, opacity;
+  }
+
+  #gate-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(68vmin, 380px);
+    height: min(68vmin, 380px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #gate-ring.pulse {
+    animation: gateRingPulse 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes gateRingPulse {
+    0% { transform: translate(-50%, -50%) scale(0.28); opacity: 0.65; }
+    100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0; }
+  }
+
+  #gate-intro-text {
+    display: none;
+    margin: 0;
+    max-width: 22ch;
+    text-align: center;
+    font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: clamp(1.35rem, 5.4vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: #f5f5f3;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1), transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #gate-intro-text.active {
+    display: block;
+  }
+
+  #gate-intro-text.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #gate-intro-text.fade {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+    transition-duration: 600ms;
+  }
+
+  #gate-sync {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + var(--safe-bottom));
+    transform: translateX(-50%);
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-family: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #464646;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #gate-sync.active {
+    display: flex;
+  }
+
+  #gate-sync-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.25;
+    transition: opacity 250ms ease;
+  }
+
+  #gate-sync-dot.pulse {
+    opacity: 0.85;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    #hud, #toast, #sky-hint, #greet-box, .overlay-wrap, .card, .btn {
+    #hud, #toast, #sky-hint, #greet-box, #gate, #gate-intro-text, .overlay-wrap, .card, .btn {
       transition-duration: 0.01ms !important;
       animation: none !important;
     }
@@ -552,6 +760,25 @@
 </style>
 </head>
 <body>
+<div id="gate" aria-live="polite">
+  <div id="gate-timer-wrap" class="hidden">
+    <p id="gate-clock">00<span class="sep">:</span>00<span class="sep">:</span>00</p>
+    <div class="gate-progress" aria-hidden="true">
+      <div class="gate-track"><div id="gate-fill" class="gate-fill"></div></div>
+      <div class="gate-meta"><span>2026</span><span>2027</span></div>
+    </div>
+  </div>
+  <div id="gate-final">
+    <div id="gate-ring" aria-hidden="true"></div>
+    <p id="gate-final-num">10</p>
+  </div>
+  <p id="gate-intro-text">I have something for you.</p>
+  <div id="gate-sync">
+    <span id="gate-sync-dot" aria-hidden="true"></span>
+    <span id="gate-sync-time">--:--:--</span>
+  </div>
+</div>
+
 <div id="stage">
   <canvas id="sky" aria-label="Interactive pixel-art New Year 2027 rooftop firework scene. Click or tap the sky to launch fireworks."></canvas>
 </div>
@@ -1155,14 +1382,19 @@
   let screenFlash = { r: 0, g: 0, b: 0, a: 0 };
   let shake = { x: 0, y: 0, power: 0 };
 
-  // Show choreography state — opens with a punchy 3-second countdown straight into a massive 2027 explosion!
+  // Show choreography state — gated behind pure black countdown before 2027, or plain "I have something for you." after!
   let time = 0;
-  let mode = 'final10';       // 'final10' | 'finale' | 'celebration'
-  let countdownDuration = 3;  // 3s dramatic intro on load; 10s when user clicks Finale
+  let mode = 'locked';        // 'locked' | 'final10' | 'finale' | 'celebration'
+  let gateActive = true;
+  let gateMode = 'before';    // 'before' | 'after' | 'done'
+  let gateTargetMs = new Date(TARGET_YEAR, 0, 1, 0, 0, 0, 0).getTime();
+  let gateLastSec = -1;
+  let gateLastFinal = -1;
+  let countdownDuration = 10;
   let finaleElapsed = 0;
   let finaleTextTriggered = false;
   let lastFinalSec = -1;
-  let fakeCountdownStart = 0;
+  let fakeCountdownStart = null;
   let nextAutoRocket = 1.6;
   let nextLanternTime = 2.6;
   let nextShootingStar = 5.5;
@@ -2075,7 +2307,7 @@
   }
 
   function spawnParticle(p) {
-    if (particles.length > 2600) return;
+    if (particles.length > 3400) return;
     particles.push(p);
   }
 
@@ -2151,10 +2383,10 @@
     Sound.playBoom(pwr, pan);
 
     if (r.type === 'peony') {
-      const count = Math.round(56 * pwr);
+      const count = Math.round(72 * pwr);
       for (let i = 0; i < count; i++) {
         const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
-        const ringSpd = (i % 3 === 0 ? 0.55 : 0.9 + Math.random() * 0.25) * 58 * pwr;
+        const ringSpd = (i % 3 === 0 ? 0.55 : 0.9 + Math.random() * 0.28) * 62 * pwr;
         spawnParticle({
           x: r.x, y: r.y,
           vx: Math.cos(ang) * ringSpd,
@@ -2166,10 +2398,10 @@
         });
       }
     } else if (r.type === 'chrysanthemum') {
-      const count = Math.round(48 * pwr);
+      const count = Math.round(62 * pwr);
       for (let i = 0; i < count; i++) {
         const ang = (i / count) * Math.PI * 2 + Math.random() * 0.08;
-        const spd = (0.78 + Math.random() * 0.26) * 70 * pwr;
+        const spd = (0.78 + Math.random() * 0.28) * 74 * pwr;
         spawnParticle({
           x: r.x, y: r.y,
           vx: Math.cos(ang) * spd,
@@ -2181,7 +2413,7 @@
       }
     } else if (r.type === 'willow') {
       const gold = FW_PALETTES[0];
-      const count = Math.round(52 * pwr);
+      const count = Math.round(66 * pwr);
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = (0.28 + Math.random() * 0.72) * 50 * pwr;
@@ -2383,45 +2615,41 @@
   ========================================================================= */
   let finaleWavesFired = [false, false, false, false, false];
 
+  function triggerMidnightExplosion() {
+    mode = 'finale';
+    finaleElapsed = 0;
+    finaleWavesFired = [true, false, false, false, false];
+    Sound.playCountdownTick(0);
+    setTimeout(() => Sound.playAuldLangSyne(), 650);
+    screenFlash = { r: 255, g: 242, b: 208, a: reducedMotion ? 0.22 : 0.62 };
+    if (!reducedMotion) shake.power = 2.2;
+    launchFinaleWave(0);
+    launchRocket(VW * 0.22, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.32, flightTime: 0.42 });
+    launchRocket(VW * 0.78, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.32, flightTime: 0.44 });
+    launchRocket(VW * 0.50, VH * 0.24, { type: 'palm', palette: FW_PALETTES[0], power: 1.4, flightTime: 0.38 });
+    launchRocket(VW * 0.16, VH * 0.31, { type: 'ring', palette: FW_PALETTES[3], power: 1.15, flightTime: 0.52 });
+    launchRocket(VW * 0.84, VH * 0.31, { type: 'chrysanthemum', palette: FW_PALETTES[1], power: 1.2, flightTime: 0.55 });
+    explodeRocket({ x: VW * 0.32, y: VH * 0.27, pal: FW_PALETTES[0], type: 'chrysanthemum', power: 1.26 });
+    explodeRocket({ x: VW * 0.68, y: VH * 0.25, pal: FW_PALETTES[1], type: 'peony', power: 1.25 });
+    explodeRocket({ x: VW * 0.50, y: VH * 0.30, pal: FW_PALETTES[2], type: 'star', power: 1.22 });
+  }
+
   function update(dt) {
     time += dt;
 
-    // Auto-transition at genuine local midnight!
-    const realMs = getRealMsToNewYear();
-    if (mode === 'countdown' && realMs <= 10000 && realMs > 0) {
-      mode = 'final10';
-      fakeCountdownStart = null;
-      lastFinalSec = -1;
-    } else if (mode === 'countdown' && realMs <= 0 && !midnightAutoPlayed) {
-      midnightAutoPlayed = true;
-      mode = 'finale';
-      finaleElapsed = 0;
-      finaleWavesFired = [false, false, false, false, false];
-      Sound.playAuldLangSyne();
+    if (mode === 'locked') {
+      return;
     }
 
+    // Auto-transition at genuine local midnight!
+    const realMs = getRealMsToNewYear();
     if (mode === 'final10') {
       const secsLeft = fakeCountdownStart !== null
         ? Math.ceil(countdownDuration - (time - fakeCountdownStart))
         : Math.ceil(realMs / 1000);
       if (secsLeft <= 0) {
-        mode = 'finale';
-        finaleElapsed = 0;
-        finaleWavesFired = [true, false, false, false, false];
-        Sound.playCountdownTick(0);
-        setTimeout(() => Sound.playAuldLangSyne(), 650);
-        screenFlash = { r: 255, g: 242, b: 208, a: reducedMotion ? 0.22 : 0.62 };
-        if (!reducedMotion) shake.power = 2.2;
+        triggerMidnightExplosion();
         showGreetBox();
-        // Immediate massive zero-second explosion volley!
-        launchFinaleWave(0);
-        launchRocket(VW * 0.22, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.25, flightTime: 0.42 });
-        launchRocket(VW * 0.78, VH * 0.26, { type: 'willow', palette: FW_PALETTES[0], power: 1.25, flightTime: 0.44 });
-        launchRocket(VW * 0.50, VH * 0.24, { type: 'palm', palette: FW_PALETTES[0], power: 1.35, flightTime: 0.38 });
-        // Also detonate 3 instant sky bursts right on frame 0 so the explosion is unmistakable!
-        explodeRocket({ x: VW * 0.32, y: VH * 0.27, pal: FW_PALETTES[0], type: 'chrysanthemum', power: 1.2 });
-        explodeRocket({ x: VW * 0.68, y: VH * 0.25, pal: FW_PALETTES[1], type: 'peony', power: 1.18 });
-        explodeRocket({ x: VW * 0.50, y: VH * 0.30, pal: FW_PALETTES[2], type: 'star', power: 1.15 });
       } else if (secsLeft !== lastFinalSec && secsLeft <= countdownDuration) {
         lastFinalSec = secsLeft;
         Sound.playCountdownTick(secsLeft);
@@ -2448,17 +2676,20 @@
       }
     }
 
-    // Ambient firework pacing
+    // Ambient firework pacing (richer, livelier bursts!)
     nextAutoRocket -= dt;
     if (nextAutoRocket <= 0 && mode !== 'final10') {
-      const busy = mode === 'finale' ? 0.55 : mode === 'celebration' ? 1.05 : 2.3;
+      const busy = mode === 'finale' ? 0.36 : mode === 'celebration' ? 0.62 : 1.9;
       const jitter = reducedMotion ? 1.9 : 1.0;
-      nextAutoRocket = (busy + Math.random() * (mode === 'countdown' ? 2.2 : 1.3)) * jitter;
+      nextAutoRocket = (busy + Math.random() * (mode === 'finale' ? 0.55 : 0.85)) * jitter;
       const tx = VW * (0.14 + Math.random() * 0.72);
-      const ty = VH * (0.17 + Math.random() * 0.27);
-      launchRocket(tx, ty);
-      if (!reducedMotion && mode === 'celebration' && Math.random() < 0.35) {
-        setTimeout(() => launchRocket(VW * (0.16 + Math.random() * 0.68), VH * (0.20 + Math.random() * 0.24)), 220);
+      const ty = VH * (0.16 + Math.random() * 0.28);
+      launchRocket(tx, ty, { power: 0.96 + Math.random() * 0.38 });
+      if (!reducedMotion && (mode === 'finale' || (mode === 'celebration' && Math.random() < 0.62))) {
+        setTimeout(() => launchRocket(VW * (0.15 + Math.random() * 0.70), VH * (0.18 + Math.random() * 0.25), { power: 0.92 + Math.random() * 0.36 }), 170);
+      }
+      if (!reducedMotion && mode === 'finale' && Math.random() < 0.45) {
+        setTimeout(() => launchRocket(VW * (0.18 + Math.random() * 0.64), VH * (0.20 + Math.random() * 0.24), { power: 1.05 }), 340);
       }
     }
 
@@ -3640,6 +3871,7 @@
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
+    if (gateActive) return;
     if (e.target && e.target.tagName === 'INPUT') {
       if (e.key === 'Escape') closeOverlays();
       return;
@@ -3666,8 +3898,96 @@
   });
 
   /* =========================================================================
-     12. BOOT!
+     12. MIDNIGHT LOCK GATE & BOOT!
   ========================================================================= */
+  const gateEl = document.getElementById('gate');
+  const gateTimerWrap = document.getElementById('gate-timer-wrap');
+  const gateClock = document.getElementById('gate-clock');
+  const gateFill = document.getElementById('gate-fill');
+  const gateFinal = document.getElementById('gate-final');
+  const gateFinalNum = document.getElementById('gate-final-num');
+  const gateRing = document.getElementById('gate-ring');
+  const gateIntroText = document.getElementById('gate-intro-text');
+  const gateSync = document.getElementById('gate-sync');
+  const gateSyncDot = document.getElementById('gate-sync-dot');
+  const gateSyncTime = document.getElementById('gate-sync-time');
+  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+
+  function revealFromGate() {
+    if (!gateActive) return;
+    gateActive = false;
+    gateMode = 'done';
+    spawnSkyLantern(VW * 0.22);
+    spawnSkyLantern(VW * 0.78);
+    triggerMidnightExplosion();
+    gateEl.classList.add('unlocked');
+    setTimeout(() => gateEl.classList.add('gone'), 1200);
+    setTimeout(showGreetBox, 650);
+    setTimeout(hideSkyHint, 10000);
+  }
+
+  function startPostMidnightIntro() {
+    gateMode = 'after';
+    gateTimerWrap.classList.add('hidden');
+    gateFinal.classList.remove('active');
+    gateSync.classList.remove('active');
+    gateIntroText.classList.add('active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => gateIntroText.classList.add('show'));
+    });
+    setTimeout(() => gateIntroText.classList.add('fade'), 2200);
+    setTimeout(revealFromGate, 2750);
+  }
+
+  function updateGate() {
+    if (!gateActive || gateMode !== 'before') return;
+    const nowMs = Date.now();
+    const d = new Date(nowMs);
+    const devSec = d.getSeconds();
+    if (devSec !== gateLastSec) {
+      gateLastSec = devSec;
+      gateSyncTime.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(devSec);
+      gateSyncDot.classList.add('pulse');
+      setTimeout(() => gateSyncDot.classList.remove('pulse'), 180);
+    }
+
+    const msLeft = gateTargetMs - nowMs;
+    if (msLeft <= 0) {
+      revealFromGate();
+      return;
+    }
+
+    if (msLeft <= 10000) {
+      gateTimerWrap.classList.add('hidden');
+      gateFinal.classList.add('active');
+      const secInt = Math.max(1, Math.ceil(msLeft / 1000));
+      const frac = (msLeft % 1000) / 1000;
+      if (secInt !== gateLastFinal) {
+        gateLastFinal = secInt;
+        gateFinalNum.textContent = String(secInt);
+        Sound.playCountdownTick(secInt);
+        gateRing.classList.remove('pulse');
+        void gateRing.offsetWidth;
+        gateRing.classList.add('pulse');
+      }
+      const pop = 1 + Math.pow(frac, 2.2) * (secInt <= 3 ? 0.14 : 0.07);
+      gateFinalNum.style.transform = `scale(${pop.toFixed(3)})`;
+      gateFinalNum.style.opacity = String(0.55 + Math.pow(frac, 0.5) * 0.45);
+    } else {
+      gateTimerWrap.classList.remove('hidden');
+      gateFinal.classList.remove('active');
+      const tot = Math.ceil(msLeft / 1000);
+      const hrs = Math.floor(tot / 3600);
+      const mins = Math.floor((tot % 3600) / 60);
+      const secs = tot % 60;
+      gateClock.classList.toggle('tick-off', (nowMs % 1000) >= 550);
+      const hStr = hrs >= 24 ? Math.floor(hrs / 24) + 'D ' + pad2(hrs % 24) : pad2(hrs);
+      gateClock.innerHTML = `${hStr}<span class="sep">:</span>${pad2(mins)}<span class="sep">:</span>${pad2(secs)}`;
+      gateFill.style.width = clamp((1 - msLeft / 86400000) * 100, 0, 100).toFixed(3) + '%';
+    }
+    requestAnimationFrame(updateGate);
+  }
+
   window.addEventListener('resize', resizeScene);
   resizeScene();
 
@@ -3677,10 +3997,23 @@
     window.addEventListener(ev, () => Sound.unlockIfEnabled(), { once: true, passive: true });
   });
 
-  // Start immediately with a subtle pair of lanterns rising during the 3-second countdown!
-  spawnSkyLantern(VW * 0.22);
-  spawnSkyLantern(VW * 0.78);
-  setTimeout(hideSkyHint, 10000);
+  // Hidden preview params for testing without exposing a skip button to friends
+  const previewParam = new URLSearchParams(window.location.search).get('preview');
+  if (previewParam === '10s') {
+    gateTargetMs = Date.now() + 10400;
+  } else if (previewParam === 'after') {
+    gateTargetMs = Date.now() - 1000;
+  }
+
+  // Decide immediately whether to lock behind countdown timer or play post-midnight reveal
+  if (Date.now() < gateTargetMs) {
+    gateMode = 'before';
+    gateSync.classList.add('active');
+    gateTimerWrap.classList.remove('hidden');
+    requestAnimationFrame(updateGate);
+  } else {
+    startPostMidnightIntro();
+  }
 
   requestAnimationFrame(tick);
 })();
